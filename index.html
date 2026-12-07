@@ -1,0 +1,3842 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formules omvormen – WICO Campus Neerpelt</title>
+
+  <!-- Google Fonts: Montserrat (koppen, knoppen, badges) & Karla (broodtekst) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Montserrat:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. WICO-HUISSTIJL & CSS-VARIABELEN (LICHT & DONKER THEMA)
+       ===================================================================== */
+    :root {
+      --wico-petrol: #00606e;
+      --wico-petrol-hover: #004e5a;
+      --wico-marine: #00374b;
+      --wico-red: #e7302f;
+      --wico-green: #16a34a;
+      --wico-amber: #d97706;
+
+      --bg-page: #f5f7f8;
+      --bg-card: #ffffff;
+      --bg-subtle: #edf2f4;
+      --bg-pill: #ffffff;
+      --border: #dce4e8;
+      --border-strong: #c2d0d7;
+      --text-main: #0f2530;
+      --text-muted: #526874;
+      --shadow-sm: 0 2px 8px rgba(0, 55, 75, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 55, 75, 0.08);
+      --shadow-lg: 0 18px 40px rgba(0, 55, 75, 0.16);
+
+      --scale-beam: #00374b;
+      --scale-stand: #47687d;
+      --scale-pan: #dce4e8;
+      --scale-bg: #f8fbfc;
+      --target-bg: rgba(217, 119, 6, 0.16);
+      --target-border: #d97706;
+      --target-text: #b45309;
+      --paren-color: #00606e;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b161e;
+      --bg-card: #12232f;
+      --bg-subtle: #192f3e;
+      --bg-pill: #162a38;
+      --border: #21394a;
+      --border-strong: #2f4f66;
+      --text-main: #e8f0f4;
+      --text-muted: #93aabb;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.55);
+
+      --scale-beam: #7dd3fc;
+      --scale-stand: #47687d;
+      --scale-pan: #254052;
+      --scale-bg: #0e1c26;
+      --target-bg: rgba(245, 158, 11, 0.22);
+      --target-border: #f59e0b;
+      --target-text: #fcd34d;
+      --paren-color: #5eead4;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Karla', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      margin: 0;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    .container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =====================================================================
+       2. STICKY HEADER (TOP BAR)
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 64px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .wico-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      transition: background-color 0.2s ease, padding 0.2s ease;
+    }
+
+    .wico-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    [data-theme="dark"] .wico-logo-wrap {
+      background-color: #f5f7f8;
+      padding: 4px 9px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    .wico-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background-color: var(--wico-marine);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      padding: 7px 11px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 55, 75, 0.2);
+    }
+
+    .wico-badge .wico-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--wico-red);
+      margin-left: 3px;
+      transform: translateY(-4px);
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-meta strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-meta span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-pill);
+      color: var(--text-main);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--wico-petrol);
+      color: var(--wico-petrol);
+    }
+
+    .pill-btn.danger-pill:hover {
+      border-color: var(--wico-red);
+      color: var(--wico-red);
+    }
+
+    /* =====================================================================
+       3. 2-KOLOMS HERO-SECTIE MET ZOEKVELD & INSTELLINGENKAART
+       ===================================================================== */
+    .hero {
+      padding: 24px 0 18px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: rgba(0, 96, 110, 0.1);
+      color: var(--wico-petrol);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    [data-theme="dark"] .kicker {
+      background-color: rgba(0, 96, 110, 0.32);
+      color: #7dd3fc;
+    }
+
+    .kicker::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--wico-red);
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--wico-petrol);
+    }
+
+    [data-theme="dark"] .hero-title em { color: #5eead4; }
+
+    .hero-subtitle {
+      margin: 10px 0 16px;
+      font-size: 0.97rem;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    /* Pilvormige zoekbalk met /-sneltoets */
+    .search-wrap {
+      position: relative;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 64px 11px 40px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--wico-petrol);
+      box-shadow: 0 0 0 3px rgba(0, 96, 110, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.8rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show { display: inline-flex; }
+
+    /* Verhoogde instellingenkaart rechts */
+    .settings-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .settings-group-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { border-color: var(--wico-petrol); }
+
+    .chip.active {
+      background-color: var(--wico-petrol);
+      border-color: var(--wico-petrol);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 96, 110, 0.24);
+    }
+
+    .chip.bracket-chip {
+      border-color: rgba(217, 119, 6, 0.45);
+    }
+
+    .chip.bracket-chip.active {
+      background-color: var(--wico-amber);
+      border-color: var(--wico-amber);
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       4. KAARTEN, KNOPPEN & FILTERBALK
+       ===================================================================== */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .filter-bar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--wico-petrol);
+      color: var(--wico-petrol);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--wico-petrol);
+      border-color: var(--wico-petrol);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--wico-petrol-hover);
+      border-color: var(--wico-petrol-hover);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background-color: var(--wico-green);
+      border-color: var(--wico-green);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(0.92);
+      color: #ffffff;
+    }
+
+    .btn-marine {
+      background-color: var(--wico-marine);
+      border-color: var(--wico-marine);
+      color: #ffffff;
+    }
+
+    .btn-marine:hover:not(:disabled) {
+      background-color: var(--wico-petrol);
+      border-color: var(--wico-petrol);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background-color: var(--wico-red);
+      border-color: var(--wico-red);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(0.92);
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       5. SCHERPE WISKUNDEWEERGAVE (BREUKEN, HAAKJES, WORTELS, DOELLETTER)
+       ===================================================================== */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.24em;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .math-var {
+      font-style: italic;
+      font-weight: 800;
+      padding: 0 1px;
+    }
+
+    .target-var {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-style: italic;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 8px;
+      background-color: var(--target-bg);
+      border: 2px solid var(--target-border);
+      color: var(--target-text);
+      box-shadow: 0 0 12px rgba(217, 119, 6, 0.25);
+      line-height: 1.15;
+    }
+
+    .paren-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 4px;
+      border-radius: 8px;
+      background-color: rgba(0, 96, 110, 0.06);
+      border: 1px dashed rgba(0, 96, 110, 0.25);
+    }
+
+    [data-theme="dark"] .paren-group {
+      background-color: rgba(94, 234, 212, 0.08);
+      border-color: rgba(94, 234, 212, 0.28);
+    }
+
+    .paren {
+      font-style: normal;
+      font-weight: 800;
+      color: var(--paren-color);
+      font-size: 1.18em;
+      line-height: 1;
+      padding: 0 1px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+    }
+
+    .frac-num {
+      padding: 0 8px 3px;
+      border-bottom: 2.5px solid currentColor;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .frac-den {
+      padding: 3px 8px 0;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+    }
+
+    .sqrt-sign {
+      font-size: 1.35em;
+      line-height: 1;
+      margin-right: -1px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .sqrt-inner {
+      border-top: 2.5px solid currentColor;
+      padding: 3px 6px 0 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    sup, sub {
+      font-size: 0.66em;
+      line-height: 0;
+    }
+
+    /* Schillen-visualisatie voor Les 5 */
+    .onion-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--wico-petrol);
+      background-color: rgba(0, 96, 110, 0.07);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+    }
+
+    .onion-inner {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2px dashed var(--wico-amber);
+      background-color: var(--bg-card);
+    }
+
+    /* =====================================================================
+       6. BALANS-STAGE, SVG-BALANSBALK & STAPPENLOGBOEK
+       ===================================================================== */
+    .formula-stage {
+      background-color: var(--scale-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .task-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .context-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background-color: rgba(0, 96, 110, 0.1);
+      color: var(--wico-petrol);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    [data-theme="dark"] .context-badge {
+      background-color: rgba(0, 96, 110, 0.35);
+      color: #7dd3fc;
+    }
+
+    .level-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(217, 119, 6, 0.14);
+      color: var(--target-text);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .formula-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 26px;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+      min-width: min(100%, 340px);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .formula-box.pulse-ok {
+      border-color: var(--wico-green);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+    }
+
+    .formula-box.pulse-err {
+      border-color: var(--wico-red);
+      box-shadow: 0 0 0 4px rgba(231, 48, 47, 0.18);
+    }
+
+    .eq-symbol {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      color: var(--wico-petrol);
+    }
+
+    [data-theme="dark"] .eq-symbol { color: #5eead4; }
+
+    .balance-svg-wrap {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .balance-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .beam-g {
+      transform-origin: 220px 42px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .beam-g.shake-err { animation: tiltShake 0.55s ease; }
+    .beam-g.bounce-ok { animation: bounceOk 0.5s ease; }
+
+    @keyframes tiltShake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-9deg); }
+      55% { transform: rotate(7deg); }
+      80% { transform: rotate(-3deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes bounceOk {
+      0% { transform: translateY(0); }
+      35% { transform: translateY(-4px); }
+      70% { transform: translateY(2px); }
+      100% { transform: translateY(0); }
+    }
+
+    .steps-log {
+      width: 100%;
+      max-width: 620px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .steps-log-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-strong);
+      font-size: 0.98rem;
+    }
+
+    .step-row:last-child { border-bottom: none; }
+
+    .step-op-pill {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--wico-petrol);
+      background-color: rgba(0, 96, 110, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .step-op-pill {
+      color: #5eead4;
+      background-color: rgba(0, 96, 110, 0.35);
+    }
+
+    /* =====================================================================
+       7. DIRECTE KLIKBARE BEWERKINGSKNOPPEN (GEEN TYPEN NODIG)
+       ===================================================================== */
+    .action-panel {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action-panel-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .step-btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .step-btn:hover {
+      border-color: var(--wico-petrol);
+      background-color: rgba(0, 96, 110, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .step-btn.swap-btn {
+      border-style: dashed;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .step-btn.swap-btn:hover {
+      color: var(--wico-petrol);
+    }
+
+    /* =====================================================================
+       8. FEEDBACK, PROEF, LEERPAD & HUD
+       ===================================================================== */
+    .feedback-box {
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-top: 14px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feedback-box.ok {
+      background-color: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.35);
+    }
+
+    .feedback-box.err {
+      background-color: rgba(231, 48, 47, 0.11);
+      border: 1px solid rgba(231, 48, 47, 0.35);
+    }
+
+    .feedback-box.hint {
+      background-color: rgba(217, 119, 6, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+
+    .proef-box {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background-color: var(--bg-subtle);
+      border-left: 4px solid var(--wico-green);
+      font-size: 0.92rem;
+    }
+
+    .proef-box strong {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--wico-green);
+    }
+
+    .lesson-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lesson-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lesson-pill:hover { border-color: var(--wico-petrol); }
+
+    .lesson-pill.active {
+      border-color: var(--wico-petrol);
+      background-color: rgba(0, 96, 110, 0.08);
+      box-shadow: 0 0 0 2px rgba(0, 96, 110, 0.15);
+    }
+
+    .lesson-pill.done { border-color: var(--wico-green); }
+
+    .lesson-pill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .lesson-pill.done .check { color: var(--wico-green); font-size: 0.9rem; }
+
+    .lesson-pill strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.83rem;
+      line-height: 1.25;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .step-dot {
+      height: 8px;
+      flex: 1;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+    }
+
+    .step-dot.done { background-color: var(--wico-green); }
+    .step-dot.active { background-color: var(--wico-petrol); }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .choice-card {
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      border-color: var(--wico-petrol);
+      background-color: var(--bg-card);
+    }
+
+    .choice-card.correct {
+      border-color: var(--wico-green);
+      background-color: rgba(22, 163, 74, 0.14);
+    }
+
+    .choice-card.wrong {
+      border-color: var(--wico-red);
+      background-color: rgba(231, 48, 47, 0.12);
+    }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background-color: var(--bg-subtle);
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .stat-pill.accent {
+      background-color: rgba(0, 96, 110, 0.12);
+      color: var(--wico-petrol);
+    }
+
+    [data-theme="dark"] .stat-pill.accent {
+      background-color: rgba(0, 96, 110, 0.35);
+      color: #7dd3fc;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--wico-petrol);
+      transition: width 0.3s ease;
+    }
+
+    /* =====================================================================
+       9. SPIEKBRIEFJE, FORMULETABEL, MODALS, TOAST & FOOTER
+       ===================================================================== */
+    .cheat-sheet {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+    }
+
+    .cheat-sheet summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .cheat-sheet summary::-webkit-details-marker { display: none; }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .cheat-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .cheat-box h4 {
+      font-size: 0.9rem;
+      color: var(--wico-petrol);
+      margin-bottom: 10px;
+    }
+
+    [data-theme="dark"] .cheat-box h4 { color: #5eead4; }
+
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin-top: 10px;
+    }
+
+    .cheat-table th, .cheat-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .cheat-table th {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(11, 22, 30, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    @media (max-width: 500px) {
+      .modal-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .modal-stat-box {
+      background-color: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 10px 8px;
+    }
+
+    .modal-stat-box small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .modal-stat-box strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      background-color: var(--wico-marine);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-card);
+      padding: 18px 0;
+      margin-top: auto;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media print {
+      .topbar-actions, .hero, #mode-leerpad, #mode-arena, #mode-lab, .modal-backdrop, .toast-banner {
+        display: none !important;
+      }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .cheat-sheet { border: none; box-shadow: none; padding: 0; }
+      .cheat-box { break-inside: avoid; background: #ffffff; border: 1px solid #cccccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       STICKY HEADER
+       ======================================================================= -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="wico-logo-wrap" id="wico-logo-wrap">
+          <img
+            src="https://www.liswood-tache.com/media/get/original/490/wico-logo.png"
+            alt="WICO Logo"
+            class="wico-logo"
+            onerror="this.style.display='none'; document.getElementById('wico-logo-wrap').style.display='none'; document.getElementById('wico-logo-fallback').classList.remove('hidden');"
+          />
+        </div>
+        <div class="wico-badge hidden" id="wico-logo-fallback" aria-label="WICO">
+          WICO<span class="wico-dot"></span>
+        </div>
+        <div class="brand-meta">
+          <strong>Campus Neerpelt</strong>
+          <span>Wiskunde · Formules omvormen</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="pill-btn danger-pill" onclick="openResetModal()" title="Wis alle vooruitgang">
+          ↺ Wis vooruitgang
+        </button>
+        <button class="pill-btn" onclick="printCheatSheet()" title="Print het spiekbriefje">
+          ⎙ Print
+        </button>
+        <button class="pill-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Wissel licht/donker thema">
+          ☾ Donker
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       2-KOLOMS HERO-SECTIE
+       ======================================================================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <div class="kicker">Wiskunde · 2de &amp; 3de graad</div>
+        <h1 class="hero-title">Formules <em>omvormen</em></h1>
+        <p class="hero-subtitle">
+          Pas de balansmethode toe op letters, breuken, haakjes en kwadraten. Isoleer stap voor stap de gevraagde letter zonder te gokken.
+        </p>
+
+        <!-- Zoekbalk (/ sneltoets) -->
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="global-search"
+            class="search-input"
+            placeholder="Zoek formule in Spiekbriefje (bv. trapezium, haakjes, Ohm)..."
+            oninput="handleGlobalSearch()"
+          />
+          <span class="search-kbd" id="search-kbd">/</span>
+          <button type="button" class="search-clear" id="search-clear" onclick="clearGlobalSearch()" aria-label="Wis zoekterm">✕</button>
+        </div>
+      </div>
+
+      <!-- Verhoogde kaart: Modus & Instellingen -->
+      <div class="settings-card">
+        <div>
+          <div class="settings-group-label">1. Kies modus</div>
+          <div class="chip-row" id="mode-chips">
+            <button class="chip active" data-mode="leerpad" onclick="switchMode('leerpad')">🧭 Leerpad</button>
+            <button class="chip" data-mode="arena" onclick="switchMode('arena')">🎯 Oefenarena</button>
+            <button class="chip" data-mode="lab" onclick="switchMode('lab')">🧪 Formule-Lab</button>
+          </div>
+        </div>
+
+        <!-- Enkel zichtbaar bij modus: Oefenarena -->
+        <div id="hero-arena-options" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <div class="settings-group-label">2. Niveau (Oefenarena)</div>
+            <div class="chip-row" id="hero-level-chips">
+              <button class="chip active" data-lvl="1" onclick="setArenaLevel(1)">1. Basis</button>
+              <button class="chip" data-lvl="2" onclick="setArenaLevel(2)">2. Combinaties</button>
+              <button class="chip bracket-chip" data-lvl="3" onclick="setArenaLevel(3)">3. Met haakjes</button>
+              <button class="chip" data-lvl="4" onclick="setArenaLevel(4)">4. Kwadraten &amp; wortels</button>
+              <button class="chip" data-lvl="mix" onclick="setArenaLevel('mix')">Mix</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px;">
+            <div>
+              <div class="settings-group-label">3. Rondelengte</div>
+              <div class="chip-row" id="hero-len-chips">
+                <button class="chip active" data-len="5" onclick="setArenaLength(5)">5</button>
+                <button class="chip" data-len="10" onclick="setArenaLength(10)">10</button>
+                <button class="chip" data-len="15" onclick="setArenaLength(15)">15</button>
+                <button class="chip" data-len="all" onclick="setArenaLength('all')">Alle</button>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="padding:8px 16px; font-size:0.82rem;" onclick="switchMode('arena'); startArenaRound();">
+              ▶ Start / Herstart
+            </button>
+          </div>
+        </div>
+
+        <!-- Contextuele status bij modus: Leerpad -->
+        <div id="hero-leerpad-info" style="display:flex; flex-direction:column; gap:8px; padding-top:4px; border-top:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="settings-group-label" style="margin-bottom:0;">Voortgang Leerpad</span>
+            <span id="hero-lesson-progress-text" style="font-size:0.8rem; font-weight:700; color:var(--wico-petrol);">0 van 6 lessen voltooid</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:2px;">
+            <div class="progress-fill" id="hero-lesson-progress-fill"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:0.82rem; color:var(--text-muted);">Ontdek stap voor stap alle 6 technieken, inclusief haakjes.</span>
+            <button class="btn btn-primary" style="padding:7px 14px; font-size:0.8rem;" onclick="document.getElementById('mode-leerpad').scrollIntoView({behavior:'smooth', block:'start'});">
+              Ga verder met huidige les →
+            </button>
+          </div>
+        </div>
+
+        <!-- Contextuele tip bij modus: Formule-Lab -->
+        <div id="hero-lab-info" class="hidden" style="display:flex; flex-direction:column; gap:8px; padding-top:4px; border-top:1px solid var(--border);">
+          <span class="settings-group-label" style="margin-bottom:0;">Digibord &amp; Vrij oefenen</span>
+          <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">
+            Kies hieronder een van de <strong>16 bekende formules</strong> (waaronder 6 met haakjes) en test elke balansstap vrijuit met een live getallenproef.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       HOOFDINHOUD
+       ======================================================================= -->
+  <main class="container">
+
+    <!-- =====================================================================
+         MODUS 1: LEERPAD (6 INTERACTIEVE BRILLIANT.ORG-STIJL LESSEN)
+         ===================================================================== -->
+    <section id="mode-leerpad">
+      <div class="lesson-nav-grid" id="lesson-nav-grid"></div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <span class="kicker" id="lesson-badge" style="margin-bottom:0;">Les 1 · Stap 1</span>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;" id="lesson-progress-text">0 van 6 lessen voltooid</span>
+            <button class="pill-btn danger-pill" style="padding:4px 10px; font-size:0.76rem;" onclick="openResetModal()">
+              ↺ Opnieuw beginnen
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track" style="margin-bottom:12px;">
+          <div class="progress-fill" id="lesson-total-progress"></div>
+        </div>
+
+        <div class="step-dots" id="lesson-step-dots"></div>
+
+        <h2 id="lesson-title" style="font-size:1.3rem; margin-bottom:6px;">Optellen &amp; aftrekken</h2>
+        <p id="lesson-prompt" style="margin:0 0 12px; color:var(--text-muted); font-size:0.96rem;"></p>
+
+        <!-- Visueel extra blok (bv. schillen-methode in Les 5) -->
+        <div id="lesson-visual-extra" class="hidden" style="margin-bottom:12px;"></div>
+
+        <div class="formula-stage">
+          <div class="task-banner" id="lesson-task-banner"></div>
+          <div class="balance-svg-wrap" id="lesson-svg-wrap"></div>
+          <div class="formula-box" id="lesson-formula-box"></div>
+          <div class="steps-log hidden" id="lesson-steps-log"></div>
+        </div>
+
+        <div id="lesson-interaction"></div>
+        <div id="lesson-feedback"></div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+          <button class="btn btn-success hidden" id="btn-lesson-next" onclick="nextLessonStep()">Volgende stap →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODUS 2: OEFENARENA (46 FORMULES + DOMEINFILTERS)
+         ===================================================================== -->
+    <section id="mode-arena" class="hidden">
+      <!-- Horizontale filterbalk -->
+      <div class="filter-bar">
+        <div class="chip-row" id="domain-filter-chips">
+          <button class="chip active" data-dom="Alle" onclick="setDomainFilter('Alle')">Alle</button>
+          <button class="chip" data-dom="Meetkunde" onclick="setDomainFilter('Meetkunde')">Meetkunde</button>
+          <button class="chip" data-dom="Fysica" onclick="setDomainFilter('Fysica')">Fysica</button>
+          <button class="chip" data-dom="Economie" onclick="setDomainFilter('Economie')">Economie</button>
+          <button class="chip" data-dom="Algebra" onclick="setDomainFilter('Algebra')">Algebra</button>
+          <button class="chip bracket-chip" data-dom="Haakjes" onclick="setDomainFilter('Haakjes')">() Met haakjes</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <span class="stat-pill" id="filter-count-pill">46 formules beschikbaar</span>
+          <span class="stat-pill accent" id="hud-score">Score: 0 · 🔥 0</span>
+          <button class="pill-btn" style="padding:5px 11px; font-size:0.78rem;" onclick="clearArenaFilters()">✕ Wis filters</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hud-bar">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="stat-pill" id="hud-progress">Opgave 1 / 5</span>
+            <span class="stat-pill" id="hud-acc">🎯 100%</span>
+            <span class="stat-pill" id="hud-timer">⏱️ 00:00</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" style="padding:7px 13px; font-size:0.82rem;" onclick="showArenaHint()">💡 Hint</button>
+            <button class="btn" style="padding:7px 13px; font-size:0.82rem;" onclick="skipArenaQuestion()">Sla over →</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="arena-progress-fill"></div>
+        </div>
+
+        <div class="formula-stage">
+          <div class="task-banner" id="arena-task-banner"></div>
+          <div class="balance-svg-wrap" id="arena-svg-wrap"></div>
+          <div class="formula-box" id="arena-formula-box"></div>
+          <div class="steps-log" id="arena-steps-log"></div>
+        </div>
+
+        <div id="arena-controls-mount"></div>
+        <div id="arena-feedback"></div>
+        <div id="arena-proef" class="proef-box hidden"></div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+          <button class="btn btn-success hidden" id="btn-arena-next" onclick="nextArenaQuestion()">Volgende opgave →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODUS 3: FORMULE-LAB (16 FORMULES, WAARONDER 6+ MET HAAKJES)
+         ===================================================================== -->
+    <section id="mode-lab" class="hidden">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:1.25rem;">🧪 Formule-Lab (Digibord &amp; Vrij testen)</h2>
+            <p style="margin:4px 0 0; font-size:0.9rem; color:var(--text-muted);">
+              Kies uit 16 bekende formules (inclusief 6 met haakjes), test stappen op het bord en bekijk live de getallenproef.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="btn-lab-undo" onclick="labUndo()">↩ Stap terug</button>
+            <button class="btn btn-marine" onclick="labReset()">↺ Reset formule</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px;">
+          <label style="font-weight:700; font-size:0.88rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            Kies formule:
+            <select id="lab-formula-select" onchange="selectLabFormula()" style="padding:8px 12px; border-radius:10px; border:1.5px solid var(--border-strong); background:var(--bg-card); color:var(--text-main); font-weight:700; max-width:100%;"></select>
+          </label>
+        </div>
+
+        <div class="formula-stage">
+          <div class="task-banner" id="lab-task-banner"></div>
+          <div class="balance-svg-wrap" id="lab-svg-wrap"></div>
+          <div class="formula-box" id="lab-formula-box"></div>
+          <div class="steps-log" id="lab-steps-log"></div>
+        </div>
+
+        <div id="lab-controls-mount"></div>
+        <div id="lab-feedback"></div>
+
+        <div class="proef-box" id="lab-live-check" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         UITKLAPBAAR & PRINTBAAR SPIEKBRIEFJE + DOORZOEKBARE FORMULETABEL
+         ===================================================================== -->
+    <details class="cheat-sheet" id="cheat-sheet-details">
+      <summary>
+        <span>📋 Spiekbriefje: Alle regels, Schillen-methode &amp; 46 Formules</span>
+        <span style="font-size:0.82rem; color:var(--wico-petrol);">Klik om uit/in te klappen ▾</span>
+      </summary>
+
+      <div class="cheat-grid">
+        <div class="cheat-box">
+          <h4>1. Basisregels (+, −, ·, ÷)</h4>
+          <p style="margin:0 0 6px; font-size:0.88rem;"><strong>Kernregel:</strong> Gebruik altijd de tegengestelde bewerking in <em>beide</em> leden.</p>
+          <div style="font-size:0.86rem; margin-bottom:6px;"><strong>Voorbeeld:</strong> <code>U = R · I</code> naar <code>I</code> ⇒ <code>÷ R</code> ⇒ <code>I = U / R</code></div>
+          <div style="font-size:0.84rem; color:var(--wico-red);"><strong>Veelgemaakte fout:</strong> <code>− R</code> doen in plaats van <code>÷ R</code>.</div>
+        </div>
+
+        <div class="cheat-box">
+          <h4>2. Breuken &amp; de noemer-truc</h4>
+          <p style="margin:0 0 6px; font-size:0.88rem;"><strong>Kernregel:</strong> Staat je doelletter in de <em>noemer</em>? Vermenigvuldig eerst met die noemer!</p>
+          <div style="font-size:0.86rem; margin-bottom:6px;"><strong>Voorbeeld:</strong> <code>v = s / t</code> naar <code>t</code> ⇒ <code>× t</code> ⇒ <code>v·t = s</code> ⇒ <code>÷ v</code> ⇒ <code>t = s / v</code></div>
+          <div style="font-size:0.84rem; color:var(--wico-red);"><strong>Veelgemaakte fout:</strong> Meteen <code>÷ s</code> doen (geeft <code>1/t</code>).</div>
+        </div>
+
+        <div class="cheat-box">
+          <h4>3. Haakjes — De schillen-methode</h4>
+          <p style="margin:0 0 6px; font-size:0.88rem;"><strong>Kernregel:</strong> Haakjes zijn een gesloten pakketje. Pel eerst de buitenste factor/noemer af!</p>
+          <div style="font-size:0.86rem; margin-bottom:6px;"><strong>Voorbeeld:</strong> <code>P = 2(l + b)</code> naar <code>l</code> ⇒ eerst <code>÷ 2</code> ⇒ <code>P/2 = l + b</code> ⇒ dan <code>− b</code> ⇒ <code>l = P/2 − b</code></div>
+          <div style="font-size:0.84rem; color:var(--wico-red);"><strong>Veelgemaakte fout:</strong> Eerst <code>− b</code> doen terwijl <code>b</code> nog in de haakjes zit.</div>
+        </div>
+
+        <div class="cheat-box">
+          <h4>4. Kwadraten &amp; wortels</h4>
+          <p style="margin:0 0 6px; font-size:0.88rem;"><strong>Kernregel:</strong> Isoleer eerst het kwadraat helemaal, neem pas op het allerlaatste <code>√</code>.</p>
+          <div style="font-size:0.86rem; margin-bottom:6px;"><strong>Voorbeeld:</strong> <code>A = π · r²</code> naar <code>r</code> ⇒ eerst <code>÷ π</code> ⇒ dan <code>√</code> ⇒ <code>r = √(A/π)</code></div>
+          <div style="font-size:0.84rem; color:var(--wico-red);"><strong>Veelgemaakte fout:</strong> Delen door 2 in plaats van <code>√</code> nemen.</div>
+        </div>
+      </div>
+
+      <!-- Doorzoekbare tabel met alle 46 formules -->
+      <div style="margin-top:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h4 style="color:var(--wico-petrol); font-size:0.95rem;">Overzicht van alle formules in deze app (<span id="table-count">46</span>)</h4>
+          <span style="font-size:0.82rem; color:var(--text-muted);">Gebruik de zoekbalk bovenaan om deze lijst te filteren.</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="cheat-table">
+            <thead>
+              <tr>
+                <th>Context / Naam</th>
+                <th>Domein</th>
+                <th>Niveau</th>
+                <th>Formule &amp; Doelletter</th>
+              </tr>
+            </thead>
+            <tbody id="cheat-formula-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>WICO Campus Neerpelt</strong> · Vakgroep Wiskunde</div>
+      <div>Formules omvormen · 46 interactieve formules</div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       EINDOVERZICHT MODAL (OEFENARENA)
+       ======================================================================= -->
+  <div class="modal-backdrop" id="summary-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--border); padding-bottom:12px;">
+        <div>
+          <h3 style="color:var(--wico-petrol); font-size:1.25rem;">Ronde voltooid! 🎉</h3>
+          <span style="font-size:0.86rem; color:var(--text-muted);">Knap gewerkt aan je formule-skills!</span>
+        </div>
+        <button class="pill-btn" onclick="closeSummaryModal()" style="padding:4px 10px;">✕</button>
+      </div>
+
+      <div class="modal-stats">
+        <div class="modal-stat-box">
+          <small>Score</small>
+          <strong id="sum-score" style="color:var(--wico-petrol);">0</strong>
+        </div>
+        <div class="modal-stat-box">
+          <small>Juist</small>
+          <strong id="sum-acc" style="color:var(--wico-green);">100%</strong>
+        </div>
+        <div class="modal-stat-box">
+          <small>Tijd</small>
+          <strong id="sum-time">00:00</strong>
+        </div>
+        <div class="modal-stat-box">
+          <small>Reeks</small>
+          <strong id="sum-streak" style="color:var(--wico-amber);">🔥 0</strong>
+        </div>
+      </div>
+
+      <div id="sum-mistakes-wrap" class="hidden">
+        <h4 style="font-size:0.85rem; color:var(--wico-red); margin-bottom:6px;">Formules met een foutje of hint:</h4>
+        <ul id="sum-mistakes-list" style="margin:0; padding-left:18px; font-size:0.88rem;"></ul>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+        <button class="btn btn-danger hidden" id="btn-retry-mistakes" style="flex:1;" onclick="retryArenaMistakes()">🎯 Oefen enkel fouten</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="closeSummaryModal(); startArenaRound();">↻ Nieuwe ronde</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       BEVESTIGINGSMODAL: WIS VOORUITGANG
+       ======================================================================= -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--border); padding-bottom:12px;">
+        <div>
+          <h3 style="color:var(--wico-red); font-size:1.2rem;">↺ Vooruitgang wissen?</h3>
+          <span style="font-size:0.84rem; color:var(--text-muted);">Opnieuw beginnen bij les 1</span>
+        </div>
+        <button class="pill-btn" onclick="closeResetModal()" style="padding:4px 10px;">✕</button>
+      </div>
+      <p style="margin:0; font-size:0.95rem;">
+        Wil je alle vooruitgang wissen? Alle voltooide lessen, scores en reeksen worden gewist en je begint opnieuw bij les 1.
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn" onclick="closeResetModal()">Annuleren</button>
+        <button class="btn btn-danger" onclick="confirmClearAllProgress()">Ja, wis alles</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast-melding -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite">
+    <span>✓</span>
+    <span id="toast-text">Alle vooruitgang is gewist. Je begint opnieuw!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. HTML-MATH HELPERS (BREUKEN, HAAKJES, WORTELS, DOELLETTER-HIGHLIGHT)
+    // =========================================================================
+    function V(name, target) {
+      const cls = name === target ? 'target-var' : 'math-var';
+      return `<span class="${cls}">${name}</span>`;
+    }
+
+    function P(inner) {
+      return `<span class="paren-group"><span class="paren">(</span>${inner}<span class="paren">)</span></span>`;
+    }
+
+    function FRAC(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+
+    function SQRT(inner) {
+      return `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-inner">${inner}</span></span>`;
+    }
+
+    function renderMiniBalanceSVG(containerId, animType = '', opLabel = '') {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const strokeCol = animType === 'ok' ? '#16a34a' : (animType === 'err' ? '#e7302f' : 'var(--scale-beam)');
+      const cls = animType === 'ok' ? 'bounce-ok' : (animType === 'err' ? 'shake-err' : '');
+      const badgeHTML = opLabel
+        ? `<text x="86" y="18" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12.5" font-weight="800" fill="${strokeCol}">${opLabel}</text>
+           <text x="354" y="18" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12.5" font-weight="800" fill="${strokeCol}">${opLabel}</text>`
+        : '';
+
+      el.innerHTML = `
+        <svg class="balance-svg" viewBox="0 0 440 68">
+          <polygon points="207,64 233,64 220,42" fill="var(--scale-stand)" />
+          <g class="beam-g ${cls}">
+            ${badgeHTML}
+            <rect x="60" y="38" width="320" height="7" rx="3.5" fill="${strokeCol}" />
+            <rect x="52" y="26" width="68" height="12" rx="6" fill="var(--scale-pan)" stroke="${strokeCol}" stroke-width="1.5" />
+            <text x="86" y="35" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="800" fill="var(--text-muted)">LINKERLID</text>
+            <rect x="320" y="26" width="68" height="12" rx="6" fill="var(--scale-pan)" stroke="${strokeCol}" stroke-width="1.5" />
+            <text x="354" y="35" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="800" fill="var(--text-muted)">RECHTERLID</text>
+          </g>
+          <circle cx="220" cy="42" r="9" fill="var(--bg-card)" stroke="${strokeCol}" stroke-width="2.5" />
+          <text x="220" y="46" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="${strokeCol}">=</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 2. UITGEBREIDE FORMULEBANK (46 FORMULES, 4 NIVEAUS, 4 DOMEINEN)
+    // =========================================================================
+    const LEVEL_NAMES = {
+      1: '1. Basis',
+      2: '2. Combinaties',
+      3: '3. Met haakjes',
+      4: '4. Kwadraten & wortels'
+    };
+
+    function buildFormulas() {
+      return [
+        // ==================== NIVEAU 1: BASIS (12) ====================
+        {
+          id: 'f1', level: 1, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Omtrek van een driehoek', target: 'b', plain: 'P = a + b + c', label: 'P = a + b + c (naar b)',
+          proof: 'Kies a = 3, b = 4, c = 5 ⇒ P = 12. Omgevormd: b = 12 − 3 − 5 = 4 ✓',
+          states: {
+            start: {
+              L: t => V('P', t), R: t => `${V('a', t)} + ${V('b', t)} + ${V('c', t)}`,
+              hint: 'Werk eerst + a of + c weg met de tegengestelde bewerking (− a of − c).',
+              options: [
+                { label: '− a', ok: true, next: 'noA', opLabel: '− a' },
+                { label: '− c', ok: true, next: 'noC', opLabel: '− c' },
+                { label: '+ a', ok: false, errMsg: 'Er staat al + a. Gebruik − a om een nulpaar te maken.' },
+                { label: '÷ a', ok: false, errMsg: 'Tussen a, b en c staat een plusteken (+), geen maal. Gebruik −.' }
+              ]
+            },
+            noA: {
+              L: t => `${V('P', t)} − ${V('a', t)}`, R: t => `${V('b', t)} + ${V('c', t)}`,
+              hint: 'Werk nu ook + c weg met − c.',
+              options: [
+                { label: '− c', ok: true, next: 'done', opLabel: '− c' },
+                { label: '+ c', ok: false, errMsg: 'Met + c krijg je + 2c. Gebruik − c.' },
+                { label: '÷ c', ok: false, errMsg: 'Gebruik − c om een opgetelde term weg te werken.' },
+                { label: '− b', ok: false, errMsg: 'Je wil b net alleen houden!' }
+              ]
+            },
+            noC: {
+              L: t => `${V('P', t)} − ${V('c', t)}`, R: t => `${V('a', t)} + ${V('b', t)}`,
+              hint: 'Werk nu ook + a weg met − a.',
+              options: [
+                { label: '− a', ok: true, next: 'done', opLabel: '− a' },
+                { label: '+ a', ok: false, errMsg: 'Met + a krijg je + 2a. Gebruik − a.' },
+                { label: '÷ a', ok: false, errMsg: 'Gebruik − a om een opgetelde term weg te werken.' },
+                { label: '− b', ok: false, errMsg: 'Je wil b net alleen houden!' }
+              ]
+            },
+            done: { L: t => `${V('P', t)} − ${V('a', t)} − ${V('c', t)}`, R: t => V('b', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f2', level: 1, domain: 'Fysica', hasBrackets: false,
+          context: 'Spanning in serieschakeling', target: 'U₂', plain: 'U = U₁ + U₂', label: 'U = U₁ + U₂ (naar U₂)',
+          proof: 'Kies U₁ = 4, U₂ = 5 ⇒ U = 9. Omgevormd: U₂ = 9 − 4 = 5 ✓',
+          states: {
+            start: {
+              L: t => V('U', t), R: t => `${V('U₁', t)} + ${V('U₂', t)}`,
+              hint: 'Trek aan beide leden U₁ af (− U₁).',
+              options: [
+                { label: '− U₁', ok: true, next: 'done', opLabel: '− U₁' },
+                { label: '+ U₁', ok: false, errMsg: 'Met + U₁ krijg je 2·U₁. Gebruik − U₁.' },
+                { label: '÷ U₁', ok: false, errMsg: 'Tussen U₁ en U₂ staat een +, geen maal.' },
+                { label: '− U', ok: false, errMsg: 'Dan wordt het linkerlid 0, maar U₂ staat nog niet alleen.' }
+              ]
+            },
+            done: { L: t => `${V('U', t)} − ${V('U₁', t)}`, R: t => V('U₂', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f3', level: 1, domain: 'Economie', hasBrackets: false,
+          context: 'Winstberekening', target: 'O', plain: 'W = O − K', label: 'W = O − K (naar O)',
+          proof: 'Kies O = 100, K = 65 ⇒ W = 35. Omgevormd: O = 35 + 65 = 100 ✓',
+          states: {
+            start: {
+              L: t => V('W', t), R: t => `${V('O', t)} − ${V('K', t)}`,
+              hint: 'Er staat − K bij O. Tel aan beide leden K op (+ K).',
+              options: [
+                { label: '+ K', ok: true, next: 'done', opLabel: '+ K' },
+                { label: '− K', ok: false, errMsg: 'Let op je teken! − K − K wordt − 2K. Gebruik + K.' },
+                { label: '÷ K', ok: false, errMsg: 'K is afgetrokken van O, niet vermenigvuldigd. Gebruik + K.' },
+                { label: '+ W', ok: false, errMsg: 'Zo verdwijnt − K bij O niet.' }
+              ]
+            },
+            done: { L: t => `${V('W', t)} + ${V('K', t)}`, R: t => V('O', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f4', level: 1, domain: 'Economie', hasBrackets: false,
+          context: 'Winstberekening (kosten)', target: 'K', plain: 'W = O − K', label: 'W = O − K (naar K)',
+          proof: 'Kies O = 100, K = 65 ⇒ W = 35. Omgevormd: K = 100 − 35 = 65 ✓',
+          states: {
+            start: {
+              L: t => V('W', t), R: t => `${V('O', t)} − ${V('K', t)}`,
+              hint: 'K heeft een minteken (− K). Doe eerst + K zodat K positief wordt!',
+              options: [
+                { label: '+ K', ok: true, next: 'posK', opLabel: '+ K' },
+                { label: '− O', ok: false, errMsg: 'Tip: dan houd je − K over. Makkelijker is om eerst + K te doen zodat K positief wordt.' },
+                { label: '− W', ok: false, errMsg: 'Breng eerst − K naar links met + K.' },
+                { label: '÷ O', ok: false, errMsg: 'O en K zijn van elkaar afgetrokken, niet vermenigvuldigd.' }
+              ]
+            },
+            posK: {
+              L: t => `${V('W', t)} + ${V('K', t)}`, R: t => V('O', t),
+              hint: 'Werk nu W weg door aan beide leden − W te doen.',
+              options: [
+                { label: '− W', ok: true, next: 'done', opLabel: '− W' },
+                { label: '+ W', ok: false, errMsg: 'Met + W krijg je 2W. Gebruik − W.' },
+                { label: '÷ W', ok: false, errMsg: 'Tussen W en K staat een +, geen maal.' },
+                { label: '− K', ok: false, errMsg: 'Dan ga je terug naar het begin!' }
+              ]
+            },
+            done: { L: t => V('K', t), R: t => `${V('O', t)} − ${V('W', t)}`, isSolved: true }
+          }
+        },
+        {
+          id: 'f5', level: 1, domain: 'Fysica', hasBrackets: false,
+          context: 'Afstand bij constante snelheid', target: 't', plain: 's = v · t', label: 's = v · t (naar t)',
+          proof: 'Kies v = 10, t = 3 ⇒ s = 30. Omgevormd: t = 30 / 10 = 3 ✓',
+          states: {
+            start: {
+              L: t => V('s', t), R: t => `${V('v', t)} · ${V('t', t)}`,
+              hint: 'v is een factor bij t. Deel beide leden door v (÷ v).',
+              options: [
+                { label: '÷ v', ok: true, next: 'done', opLabel: '÷ v' },
+                { label: '− v', ok: false, errMsg: 'Tussen v en t staat een maalteken (·), geen +. Gebruik ÷ v.' },
+                { label: '× v', ok: false, errMsg: 'Met × v krijg je v²·t. Gebruik de tegengestelde bewerking: ÷ v.' },
+                { label: '÷ t', ok: false, errMsg: 'Je wil t net isoleren, niet wegdelen!' }
+              ]
+            },
+            done: { L: t => FRAC(V('s', t), V('v', t)), R: t => V('t', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f6', level: 1, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Oppervlakte rechthoek', target: 'b', plain: 'A = l · b', label: 'A = l · b (naar b)',
+          proof: 'Kies l = 6, b = 4 ⇒ A = 24. Omgevormd: b = 24 / 6 = 4 ✓',
+          states: {
+            start: {
+              L: t => V('A', t), R: t => `${V('l', t)} · ${V('b', t)}`,
+              hint: 'Deel beide leden door l (÷ l).',
+              options: [
+                { label: '÷ l', ok: true, next: 'done', opLabel: '÷ l' },
+                { label: '− l', ok: false, errMsg: 'l en b zijn vermenigvuldigd. Gebruik ÷ l.' },
+                { label: '× l', ok: false, errMsg: 'Gebruik de tegengestelde bewerking: ÷ l.' },
+                { label: '÷ b', ok: false, errMsg: 'Je wil b net alleen krijgen!' }
+              ]
+            },
+            done: { L: t => FRAC(V('A', t), V('l', t)), R: t => V('b', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f7', level: 1, domain: 'Fysica', hasBrackets: false,
+          context: 'Wet van Ohm', target: 'I', plain: 'U = R · I', label: 'U = R · I (naar I)',
+          proof: 'Kies R = 5, I = 2 ⇒ U = 10. Omgevormd: I = 10 / 5 = 2 ✓',
+          states: {
+            start: {
+              L: t => V('U', t), R: t => `${V('R', t)} · ${V('I', t)}`,
+              hint: 'Deel beide leden door R (÷ R).',
+              options: [
+                { label: '÷ R', ok: true, next: 'done', opLabel: '÷ R' },
+                { label: '− R', ok: false, errMsg: 'Tussen R en I staat een maalteken. Gebruik ÷ R.' },
+                { label: '× R', ok: false, errMsg: 'Met × R wordt de formule ingewikkelder. Gebruik ÷ R.' },
+                { label: '÷ U', ok: false, errMsg: 'Je wil R wegwerken bij I, niet U.' }
+              ]
+            },
+            done: { L: t => FRAC(V('U', t), V('R', t)), R: t => V('I', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f8', level: 1, domain: 'Fysica', hasBrackets: false,
+          context: 'Tweede wet van Newton', target: 'a', plain: 'F = m · a', label: 'F = m · a (naar a)',
+          proof: 'Kies m = 4, a = 3 ⇒ F = 12. Omgevormd: a = 12 / 4 = 3 ✓',
+          states: {
+            start: {
+              L: t => V('F', t), R: t => `${V('m', t)} · ${V('a', t)}`,
+              hint: 'Deel beide leden door m (÷ m).',
+              options: [
+                { label: '÷ m', ok: true, next: 'done', opLabel: '÷ m' },
+                { label: '− m', ok: false, errMsg: 'm en a zijn vermenigvuldigd. Gebruik ÷ m.' },
+                { label: '× m', ok: false, errMsg: 'Gebruik de tegengestelde bewerking: ÷ m.' },
+                { label: '÷ F', ok: false, errMsg: 'Deel door de factor die bij a staat (m).' }
+              ]
+            },
+            done: { L: t => FRAC(V('F', t), V('m', t)), R: t => V('a', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f9', level: 1, domain: 'Fysica', hasBrackets: false,
+          context: 'Elektrisch vermogen', target: 'U', plain: 'P = U · I', label: 'P = U · I (naar U)',
+          proof: 'Kies U = 12, I = 3 ⇒ P = 36. Omgevormd: U = 36 / 3 = 12 ✓',
+          states: {
+            start: {
+              L: t => V('P', t), R: t => `${V('U', t)} · ${V('I', t)}`,
+              hint: 'Deel beide leden door I (÷ I).',
+              options: [
+                { label: '÷ I', ok: true, next: 'done', opLabel: '÷ I' },
+                { label: '− I', ok: false, errMsg: 'Tussen U en I staat een maalteken. Gebruik ÷ I.' },
+                { label: '× I', ok: false, errMsg: 'Gebruik ÷ I om de factor I weg te werken.' },
+                { label: '÷ U', ok: false, errMsg: 'Je wil U net isoleren!' }
+              ]
+            },
+            done: { L: t => FRAC(V('P', t), V('I', t)), R: t => V('U', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f10', level: 1, domain: 'Fysica', hasBrackets: false,
+          context: 'Gemiddelde snelheid (afstand)', target: 's', plain: 'v = s / t', label: 'v = s / t (naar s)',
+          proof: 'Kies v = 12, t = 4 ⇒ s = 48. Controle: 48 / 4 = 12 ✓',
+          states: {
+            start: {
+              L: t => V('v', t), R: t => FRAC(V('s', t), V('t', t)),
+              hint: 's wordt gedeeld door t. Vermenigvuldig beide leden met t (× t).',
+              options: [
+                { label: '× t', ok: true, next: 'done', opLabel: '× t' },
+                { label: '÷ t', ok: false, errMsg: 's is al gedeeld door t. De tegengestelde bewerking is × t.' },
+                { label: '+ t', ok: false, errMsg: 'Een noemer werk je weg door te vermenigvuldigen (× t).' },
+                { label: '÷ v', ok: false, errMsg: 'Zo verdwijnt de noemer t bij s niet.' }
+              ]
+            },
+            done: { L: t => `${V('v', t)} · ${V('t', t)}`, R: t => V('s', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f11', level: 1, domain: 'Fysica', hasBrackets: false,
+          context: 'Gemiddelde snelheid (tijd)', target: 't', plain: 'v = s / t', label: 'v = s / t (naar t)',
+          proof: 'Kies s = 60, v = 15 ⇒ t = 4. Controle: 60 / 4 = 15 ✓',
+          states: {
+            start: {
+              L: t => V('v', t), R: t => FRAC(V('s', t), V('t', t)),
+              hint: 't staat in de NOEMER! Vermenigvuldig eerst beide leden met t (× t).',
+              options: [
+                { label: '× t', ok: true, next: 'flat', opLabel: '× t' },
+                { label: '÷ s', ok: false, errMsg: 'Opgelet! Delen door s geeft v/s = 1/t, niet t. Haal t eerst uit de noemer met × t!' },
+                { label: '× s', ok: false, errMsg: 'Met × s blijft t nog steeds in de noemer staan. Doe × t.' },
+                { label: '÷ v', ok: false, errMsg: 'Haal eerst t uit de noemer door beide leden met t te vermenigvuldigen.' }
+              ]
+            },
+            flat: {
+              L: t => `${V('v', t)} · ${V('t', t)}`, R: t => V('s', t),
+              hint: 'Deel nu beide leden door v (÷ v).',
+              options: [
+                { label: '÷ v', ok: true, next: 'done', opLabel: '÷ v' },
+                { label: '− v', ok: false, errMsg: 'v en t zijn vermenigvuldigd. Gebruik ÷ v.' },
+                { label: '÷ s', ok: false, errMsg: 'Deel door de factor die bij t staat (v).' },
+                { label: '× v', ok: false, errMsg: 'Gebruik de tegengestelde bewerking: ÷ v.' }
+              ]
+            },
+            done: { L: t => V('t', t), R: t => FRAC(V('s', t), V('v', t)), isSolved: true }
+          }
+        },
+        {
+          id: 'f12', level: 1, domain: 'Fysica', hasBrackets: false,
+          context: 'Massadichtheid (volume)', target: 'V', plain: 'ρ = m / V', label: 'ρ = m / V (naar V)',
+          proof: 'Kies m = 20, ρ = 4 ⇒ V = 5. Controle: 20 / 5 = 4 ✓',
+          states: {
+            start: {
+              L: t => V('ρ', t), R: t => FRAC(V('m', t), V('V', t)),
+              hint: 'V staat in de noemer! Vermenigvuldig eerst met V (× V).',
+              options: [
+                { label: '× V', ok: true, next: 'flat', opLabel: '× V' },
+                { label: '÷ m', ok: false, errMsg: 'Opgelet! Delen door m geeft 1/V. Vermenigvuldig eerst met de noemer V (× V).' },
+                { label: '÷ ρ', ok: false, errMsg: 'Haal eerst V uit de noemer met × V.' },
+                { label: '× m', ok: false, errMsg: 'Vermenigvuldig met de noemer V, niet met de teller m.' }
+              ]
+            },
+            flat: {
+              L: t => `${V('ρ', t)} · ${V('V', t)}`, R: t => V('m', t),
+              hint: 'Deel nu beide leden door ρ (÷ ρ).',
+              options: [
+                { label: '÷ ρ', ok: true, next: 'done', opLabel: '÷ ρ' },
+                { label: '− ρ', ok: false, errMsg: 'ρ en V zijn vermenigvuldigd. Gebruik ÷ ρ.' },
+                { label: '÷ m', ok: false, errMsg: 'Deel door de factor bij V (ρ).' },
+                { label: '× ρ', ok: false, errMsg: 'Gebruik ÷ ρ.' }
+              ]
+            },
+            done: { L: t => V('V', t), R: t => FRAC(V('m', t), V('ρ', t)), isSolved: true }
+          }
+        },
+
+        // ==================== NIVEAU 2: COMBINATIES (12) ====================
+        {
+          id: 'f13', level: 2, domain: 'Fysica', hasBrackets: false,
+          context: 'Potentiële energie', target: 'h', plain: 'E = m · g · h', label: 'E = m · g · h (naar h)',
+          proof: 'Kies m = 2, g = 10, h = 5 ⇒ E = 100. Omgevormd: h = 100 / (2·10) = 5 ✓',
+          states: {
+            start: {
+              L: t => V('E', t), R: t => `${V('m', t)} · ${V('g', t)} · ${V('h', t)}`,
+              hint: 'Deel door m en door g (of in één keer door m·g).',
+              options: [
+                { label: '÷ m', ok: true, next: 'noM', opLabel: '÷ m' },
+                { label: '÷ g', ok: true, next: 'noG', opLabel: '÷ g' },
+                { label: '÷ (m · g)', ok: true, next: 'done', opLabel: '÷ (m·g)' },
+                { label: '− m', ok: false, errMsg: 'm, g en h zijn vermenigvuldigd. Gebruik ÷.' }
+              ]
+            },
+            noM: {
+              L: t => FRAC(V('E', t), V('m', t)), R: t => `${V('g', t)} · ${V('h', t)}`,
+              hint: 'Deel nu ook door g (÷ g).',
+              options: [
+                { label: '÷ g', ok: true, next: 'done', opLabel: '÷ g' },
+                { label: '− g', ok: false, errMsg: 'g is een factor bij h. Gebruik ÷ g.' },
+                { label: '× g', ok: false, errMsg: 'Gebruik de tegengestelde bewerking: ÷ g.' },
+                { label: '÷ h', ok: false, errMsg: 'Je wil h net alleen krijgen!' }
+              ]
+            },
+            noG: {
+              L: t => FRAC(V('E', t), V('g', t)), R: t => `${V('m', t)} · ${V('h', t)}`,
+              hint: 'Deel nu ook door m (÷ m).',
+              options: [
+                { label: '÷ m', ok: true, next: 'done', opLabel: '÷ m' },
+                { label: '− m', ok: false, errMsg: 'm is een factor bij h. Gebruik ÷ m.' },
+                { label: '× m', ok: false, errMsg: 'Gebruik ÷ m.' },
+                { label: '÷ h', ok: false, errMsg: 'Je wil h net alleen krijgen!' }
+              ]
+            },
+            done: { L: t => FRAC(V('E', t), `${V('m', t)} · ${V('g', t)}`), R: t => V('h', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f14', level: 2, domain: 'Fysica', hasBrackets: false,
+          context: 'Druk op een oppervlak', target: 'A', plain: 'p = F / A', label: 'p = F / A (naar A)',
+          proof: 'Kies F = 50, p = 10 ⇒ A = 5. Controle: 50 / 5 = 10 ✓',
+          states: {
+            start: {
+              L: t => V('p', t), R: t => FRAC(V('F', t), V('A', t)),
+              hint: 'A staat in de noemer. Vermenigvuldig eerst met A (× A).',
+              options: [
+                { label: '× A', ok: true, next: 'flat', opLabel: '× A' },
+                { label: '÷ F', ok: false, errMsg: 'Delen door F geeft 1/A. Haal A eerst uit de noemer met × A.' },
+                { label: '÷ p', ok: false, errMsg: 'Vermenigvuldig eerst met de noemer A.' },
+                { label: '× F', ok: false, errMsg: 'Vermenigvuldig met de noemer A, niet met F.' }
+              ]
+            },
+            flat: {
+              L: t => `${V('p', t)} · ${V('A', t)}`, R: t => V('F', t),
+              hint: 'Deel nu beide leden door p (÷ p).',
+              options: [
+                { label: '÷ p', ok: true, next: 'done', opLabel: '÷ p' },
+                { label: '− p', ok: false, errMsg: 'p en A zijn vermenigvuldigd. Gebruik ÷ p.' },
+                { label: '× p', ok: false, errMsg: 'Gebruik ÷ p.' },
+                { label: '÷ F', ok: false, errMsg: 'Deel door de factor bij A (p).' }
+              ]
+            },
+            done: { L: t => V('A', t), R: t => FRAC(V('F', t), V('p', t)), isSolved: true }
+          }
+        },
+        {
+          id: 'f15', level: 2, domain: 'Fysica', hasBrackets: false,
+          context: 'Wet van Ohm (weerstand)', target: 'R', plain: 'I = U / R', label: 'I = U / R (naar R)',
+          proof: 'Kies U = 12, I = 3 ⇒ R = 4. Controle: 12 / 4 = 3 ✓',
+          states: {
+            start: {
+              L: t => V('I', t), R: t => FRAC(V('U', t), V('R', t)),
+              hint: 'R staat in de noemer! Vermenigvuldig eerst met R (× R).',
+              options: [
+                { label: '× R', ok: true, next: 'flat', opLabel: '× R' },
+                { label: '÷ U', ok: false, errMsg: 'Delen door U geeft 1/R. Haal R eerst uit de noemer met × R.' },
+                { label: '÷ I', ok: false, errMsg: 'Vermenigvuldig eerst met de noemer R.' },
+                { label: '× U', ok: false, errMsg: 'Vermenigvuldig met de noemer R.' }
+              ]
+            },
+            flat: {
+              L: t => `${V('I', t)} · ${V('R', t)}`, R: t => V('U', t),
+              hint: 'Deel nu beide leden door I (÷ I).',
+              options: [
+                { label: '÷ I', ok: true, next: 'done', opLabel: '÷ I' },
+                { label: '− I', ok: false, errMsg: 'Gebruik ÷ I om de factor I weg te werken.' },
+                { label: '× I', ok: false, errMsg: 'Gebruik ÷ I.' },
+                { label: '÷ U', ok: false, errMsg: 'Deel door I.' }
+              ]
+            },
+            done: { L: t => V('R', t), R: t => FRAC(V('U', t), V('I', t)), isSolved: true }
+          }
+        },
+        {
+          id: 'f16', level: 2, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Oppervlakte driehoek', target: 'h', plain: 'A = (b · h) / 2', label: 'A = (b·h)/2 (naar h)',
+          proof: 'Kies b = 6, h = 4 ⇒ A = 12. Omgevormd: h = (2·12)/6 = 4 ✓',
+          states: {
+            start: {
+              L: t => V('A', t), R: t => FRAC(`${V('b', t)} · ${V('h', t)}`, '2'),
+              hint: 'Werk eerst de noemer 2 weg door beide leden te vermenigvuldigen met 2 (× 2).',
+              options: [
+                { label: '× 2', ok: true, next: 'no2', opLabel: '× 2' },
+                { label: '÷ 2', ok: false, errMsg: 'De noemer 2 werk je weg met × 2, niet met ÷ 2.' },
+                { label: '− b', ok: false, errMsg: 'b is een factor, geen opgetelde term. Werk eerst de noemer 2 weg.' },
+                { label: '÷ b', ok: false, errMsg: 'Tip: werk eerst de breuk weg met × 2, dat rekent veel netter!' }
+              ]
+            },
+            no2: {
+              L: t => `2 · ${V('A', t)}`, R: t => `${V('b', t)} · ${V('h', t)}`,
+              hint: 'Deel nu beide leden door b (÷ b).',
+              options: [
+                { label: '÷ b', ok: true, next: 'done', opLabel: '÷ b' },
+                { label: '− b', ok: false, errMsg: 'b en h zijn vermenigvuldigd. Gebruik ÷ b.' },
+                { label: '× b', ok: false, errMsg: 'Gebruik ÷ b.' },
+                { label: '÷ 2', ok: false, errMsg: 'Dan ga je terug naar het begin!' }
+              ]
+            },
+            done: { L: t => FRAC(`2 · ${V('A', t)}`, V('b', t)), R: t => V('h', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f17', level: 2, domain: 'Algebra', hasBrackets: false,
+          context: 'Vergelijking van een rechte', target: 'x', plain: 'y = m · x + q', label: 'y = m·x + q (naar x)',
+          proof: 'Kies m = 3, x = 4, q = 2 ⇒ y = 14. Omgevormd: x = (14 − 2)/3 = 4 ✓',
+          states: {
+            start: {
+              L: t => V('y', t), R: t => `${V('m', t)} · ${V('x', t)} + ${V('q', t)}`,
+              hint: 'Omgekeerde volgorde: werk eerst de losse term (+ q) weg met − q.',
+              options: [
+                { label: '− q', ok: true, next: 'noQ', opLabel: '− q' },
+                { label: '÷ m', ok: false, errMsg: 'Werk eerst de losse term (+ q) weg met − q, voordat je deelt door m.' },
+                { label: '+ q', ok: false, errMsg: 'Met + q krijg je + 2q. Gebruik − q.' },
+                { label: '− m', ok: false, errMsg: 'm is een factor bij x, geen losse term.' }
+              ]
+            },
+            noQ: {
+              L: t => `${V('y', t)} − ${V('q', t)}`, R: t => `${V('m', t)} · ${V('x', t)}`,
+              hint: 'Deel nu beide leden door m (÷ m).',
+              options: [
+                { label: '÷ m', ok: true, next: 'done', opLabel: '÷ m' },
+                { label: '− m', ok: false, errMsg: 'm en x zijn vermenigvuldigd. Gebruik ÷ m.' },
+                { label: '× m', ok: false, errMsg: 'Gebruik ÷ m.' },
+                { label: '+ q', ok: false, errMsg: 'Dan ga je terug naar het begin!' }
+              ]
+            },
+            done: { L: t => FRAC(`${V('y', t)} − ${V('q', t)}`, V('m', t)), R: t => V('x', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f18', level: 2, domain: 'Fysica', hasBrackets: false,
+          context: 'Versnelde beweging (tijd)', target: 't', plain: 'v = v₀ + a · t', label: 'v = v₀ + a·t (naar t)',
+          proof: 'Kies v₀ = 2, a = 3, t = 4 ⇒ v = 14. Omgevormd: t = (14 − 2)/3 = 4 ✓',
+          states: {
+            start: {
+              L: t => V('v', t), R: t => `${V('v₀', t)} + ${V('a', t)} · ${V('t', t)}`,
+              hint: 'Werk eerst de losse term v₀ weg met − v₀.',
+              options: [
+                { label: '− v₀', ok: true, next: 'noV0', opLabel: '− v₀' },
+                { label: '÷ a', ok: false, errMsg: 'Werk eerst de losse term v₀ weg met − v₀, daarna pas delen door a.' },
+                { label: '÷ v₀', ok: false, errMsg: 'Tussen v₀ en a·t staat een +, geen maal. Gebruik − v₀.' },
+                { label: '+ v₀', ok: false, errMsg: 'Gebruik de tegengestelde bewerking: − v₀.' }
+              ]
+            },
+            noV0: {
+              L: t => `${V('v', t)} − ${V('v₀', t)}`, R: t => `${V('a', t)} · ${V('t', t)}`,
+              hint: 'Deel nu beide leden door a (÷ a).',
+              options: [
+                { label: '÷ a', ok: true, next: 'done', opLabel: '÷ a' },
+                { label: '− a', ok: false, errMsg: 'a is een factor bij t. Gebruik ÷ a.' },
+                { label: '× a', ok: false, errMsg: 'Gebruik ÷ a.' },
+                { label: '÷ t', ok: false, errMsg: 'Je wil t net alleen krijgen!' }
+              ]
+            },
+            done: { L: t => FRAC(`${V('v', t)} − ${V('v₀', t)}`, V('a', t)), R: t => V('t', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f19', level: 2, domain: 'Fysica', hasBrackets: false,
+          context: 'Versnelde beweging (versnelling)', target: 'a', plain: 'v = v₀ + a · t', label: 'v = v₀ + a·t (naar a)',
+          proof: 'Kies v₀ = 2, a = 3, t = 4 ⇒ v = 14. Omgevormd: a = (14 − 2)/4 = 3 ✓',
+          states: {
+            start: {
+              L: t => V('v', t), R: t => `${V('v₀', t)} + ${V('a', t)} · ${V('t', t)}`,
+              hint: 'Werk eerst v₀ weg met − v₀.',
+              options: [
+                { label: '− v₀', ok: true, next: 'noV0', opLabel: '− v₀' },
+                { label: '÷ t', ok: false, errMsg: 'Werk eerst de losse term v₀ weg met − v₀.' },
+                { label: '+ v₀', ok: false, errMsg: 'Gebruik − v₀.' },
+                { label: '− t', ok: false, errMsg: 't is een factor bij a.' }
+              ]
+            },
+            noV0: {
+              L: t => `${V('v', t)} − ${V('v₀', t)}`, R: t => `${V('a', t)} · ${V('t', t)}`,
+              hint: 'Deel nu beide leden door t (÷ t).',
+              options: [
+                { label: '÷ t', ok: true, next: 'done', opLabel: '÷ t' },
+                { label: '− t', ok: false, errMsg: 'Gebruik ÷ t.' },
+                { label: '× t', ok: false, errMsg: 'Gebruik ÷ t.' },
+                { label: '÷ a', ok: false, errMsg: 'Je wil a net isoleren!' }
+              ]
+            },
+            done: { L: t => FRAC(`${V('v', t)} − ${V('v₀', t)}`, V('t', t)), R: t => V('a', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f20', level: 2, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Omtrek rechthoek (uitgewerkt)', target: 'l', plain: 'P = 2·l + 2·b', label: 'P = 2·l + 2·b (naar l)',
+          proof: 'Kies l = 5, b = 3 ⇒ P = 16. Omgevormd: l = (16 − 6)/2 = 5 ✓',
+          states: {
+            start: {
+              L: t => V('P', t), R: t => `2 · ${V('l', t)} + 2 · ${V('b', t)}`,
+              hint: 'Werk eerst de volledige losse term + 2·b weg met − 2·b.',
+              options: [
+                { label: '− 2·b', ok: true, next: 'no2b', opLabel: '− 2·b' },
+                { label: '÷ 2', ok: false, errMsg: 'Tip: werk eerst + 2·b weg met − 2·b, daarna deel je door 2.' },
+                { label: '+ 2·b', ok: false, errMsg: 'Gebruik de tegengestelde bewerking: − 2·b.' },
+                { label: '− b', ok: false, errMsg: 'Er staat + 2·b, dus je moet − 2·b aftrekken.' }
+              ]
+            },
+            no2b: {
+              L: t => `${V('P', t)} − 2 · ${V('b', t)}`, R: t => `2 · ${V('l', t)}`,
+              hint: 'Deel nu beide leden door 2 (÷ 2).',
+              options: [
+                { label: '÷ 2', ok: true, next: 'done', opLabel: '÷ 2' },
+                { label: '− 2', ok: false, errMsg: '2 is een factor bij l. Gebruik ÷ 2.' },
+                { label: '× 2', ok: false, errMsg: 'Gebruik ÷ 2.' },
+                { label: '+ 2·b', ok: false, errMsg: 'Dan ga je terug naar het begin!' }
+              ]
+            },
+            done: { L: t => FRAC(`${V('P', t)} − 2 · ${V('b', t)}`, '2'), R: t => V('l', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f21', level: 2, domain: 'Economie', hasBrackets: false,
+          context: 'Totale kostenfunctie', target: 'x', plain: 'K = a · x + b', label: 'K = a·x + b (naar x)',
+          proof: 'Kies a = 5, x = 10, b = 20 ⇒ K = 70. Omgevormd: x = (70 − 20)/5 = 10 ✓',
+          states: {
+            start: {
+              L: t => V('K', t), R: t => `${V('a', t)} · ${V('x', t)} + ${V('b', t)}`,
+              hint: 'Werk eerst de vaste kost (+ b) weg met − b.',
+              options: [
+                { label: '− b', ok: true, next: 'noB', opLabel: '− b' },
+                { label: '÷ a', ok: false, errMsg: 'Werk eerst + b weg met − b, daarna pas delen door a.' },
+                { label: '+ b', ok: false, errMsg: 'Gebruik − b.' },
+                { label: '− a', ok: false, errMsg: 'a is een factor bij x.' }
+              ]
+            },
+            noB: {
+              L: t => `${V('K', t)} − ${V('b', t)}`, R: t => `${V('a', t)} · ${V('x', t)}`,
+              hint: 'Deel nu beide leden door a (÷ a).',
+              options: [
+                { label: '÷ a', ok: true, next: 'done', opLabel: '÷ a' },
+                { label: '− a', ok: false, errMsg: 'Gebruik ÷ a.' },
+                { label: '× a', ok: false, errMsg: 'Gebruik ÷ a.' },
+                { label: '÷ x', ok: false, errMsg: 'Je wil x net isoleren!' }
+              ]
+            },
+            done: { L: t => FRAC(`${V('K', t)} − ${V('b', t)}`, V('a', t)), R: t => V('x', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f22', level: 2, domain: 'Fysica', hasBrackets: false,
+          context: 'Temperatuur (Fahrenheit naar Celsius)', target: 'C', plain: 'F = 1,8 · C + 32', label: 'F = 1,8·C + 32 (naar C)',
+          proof: 'Kies C = 20 ⇒ F = 68. Omgevormd: C = (68 − 32)/1,8 = 20 ✓',
+          states: {
+            start: {
+              L: t => V('F', t), R: t => `1,8 · ${V('C', t)} + 32`,
+              hint: 'Werk eerst + 32 weg met − 32.',
+              options: [
+                { label: '− 32', ok: true, next: 'no32', opLabel: '− 32' },
+                { label: '÷ 1,8', ok: false, errMsg: 'Werk eerst + 32 weg met − 32, voordat je deelt door 1,8.' },
+                { label: '+ 32', ok: false, errMsg: 'Gebruik − 32.' },
+                { label: '− 1,8', ok: false, errMsg: '1,8 is een factor bij C.' }
+              ]
+            },
+            no32: {
+              L: t => `${V('F', t)} − 32`, R: t => `1,8 · ${V('C', t)}`,
+              hint: 'Deel nu beide leden door 1,8 (÷ 1,8).',
+              options: [
+                { label: '÷ 1,8', ok: true, next: 'done', opLabel: '÷ 1,8' },
+                { label: '− 1,8', ok: false, errMsg: 'Gebruik ÷ 1,8.' },
+                { label: '× 1,8', ok: false, errMsg: 'Gebruik ÷ 1,8.' },
+                { label: '+ 32', ok: false, errMsg: 'Dan ga je terug naar het begin!' }
+              ]
+            },
+            done: { L: t => FRAC(`${V('F', t)} − 32`, '1,8'), R: t => V('C', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f23', level: 2, domain: 'Algebra', hasBrackets: false,
+          context: 'Lineaire functie met min-term', target: 'x', plain: 'y = a · x − b', label: 'y = a·x − b (naar x)',
+          proof: 'Kies a = 4, x = 3, b = 5 ⇒ y = 7. Omgevormd: x = (7 + 5)/4 = 3 ✓',
+          states: {
+            start: {
+              L: t => V('y', t), R: t => `${V('a', t)} · ${V('x', t)} − ${V('b', t)}`,
+              hint: 'Werk eerst − b weg door aan beide leden + b te doen.',
+              options: [
+                { label: '+ b', ok: true, next: 'noB', opLabel: '+ b' },
+                { label: '− b', ok: false, errMsg: 'Let op je teken! − b − b wordt − 2b. Gebruik + b.' },
+                { label: '÷ a', ok: false, errMsg: 'Werk eerst − b weg met + b, daarna pas delen door a.' },
+                { label: '− a', ok: false, errMsg: 'a is een factor bij x.' }
+              ]
+            },
+            noB: {
+              L: t => `${V('y', t)} + ${V('b', t)}`, R: t => `${V('a', t)} · ${V('x', t)}`,
+              hint: 'Deel nu beide leden door a (÷ a).',
+              options: [
+                { label: '÷ a', ok: true, next: 'done', opLabel: '÷ a' },
+                { label: '− a', ok: false, errMsg: 'Gebruik ÷ a.' },
+                { label: '× a', ok: false, errMsg: 'Gebruik ÷ a.' },
+                { label: '− b', ok: false, errMsg: 'Dan ga je terug naar het begin!' }
+              ]
+            },
+            done: { L: t => FRAC(`${V('y', t)} + ${V('b', t)}`, V('a', t)), R: t => V('x', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f24', level: 2, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Oppervlakte van een ruit', target: 'D', plain: 'A = (D · d) / 2', label: 'A = (D·d)/2 (naar D)',
+          proof: 'Kies D = 8, d = 5 ⇒ A = 20. Omgevormd: D = (2·20)/5 = 8 ✓',
+          states: {
+            start: {
+              L: t => V('A', t), R: t => FRAC(`${V('D', t)} · ${V('d', t)}`, '2'),
+              hint: 'Werk eerst de noemer 2 weg met × 2.',
+              options: [
+                { label: '× 2', ok: true, next: 'no2', opLabel: '× 2' },
+                { label: '÷ 2', ok: false, errMsg: 'De noemer 2 werk je weg met × 2.' },
+                { label: '− d', ok: false, errMsg: 'd is een factor, geen opgetelde term.' },
+                { label: '÷ D', ok: false, errMsg: 'Je wil D net isoleren!' }
+              ]
+            },
+            no2: {
+              L: t => `2 · ${V('A', t)}`, R: t => `${V('D', t)} · ${V('d', t)}`,
+              hint: 'Deel nu beide leden door d (÷ d).',
+              options: [
+                { label: '÷ d', ok: true, next: 'done', opLabel: '÷ d' },
+                { label: '− d', ok: false, errMsg: 'Gebruik ÷ d.' },
+                { label: '× d', ok: false, errMsg: 'Gebruik ÷ d.' },
+                { label: '÷ 2', ok: false, errMsg: 'Dan ga je terug naar het begin!' }
+              ]
+            },
+            done: { L: t => FRAC(`2 · ${V('A', t)}`, V('d', t)), R: t => V('D', t), isSolved: true }
+          }
+        },
+
+        // ==================== NIVEAU 3: MET HAAKJES (14) ====================
+        {
+          id: 'f25', level: 3, domain: 'Meetkunde', hasBrackets: true,
+          context: 'Omtrek rechthoek (met haakjes)', target: 'l', plain: 'P = 2(l + b)', label: 'P = 2(l + b) (naar l)',
+          proof: 'Kies l = 5, b = 3 ⇒ P = 16. Omgevormd: l = 16/2 − 3 = 5 ✓',
+          states: {
+            start: {
+              L: t => V('P', t), R: t => `2 · ${P(`${V('l', t)} + ${V('b', t)}`)}`,
+              hint: 'Schillen-methode: pel eerst de factor 2 vóór de haakjes af met ÷ 2.',
+              options: [
+                { label: '÷ 2', ok: true, next: 'no2', opLabel: '÷ 2' },
+                { label: '− b', ok: false, errMsg: 'Opgelet! De term + b zit nog opgesloten binnen de haakjes. Werk eerst de factor 2 vóór de haakjes weg met ÷ 2.' },
+                { label: '× 2', ok: false, errMsg: '2 staat als factor vóór de haakjes. De tegengestelde bewerking is ÷ 2.' },
+                { label: '− 2', ok: false, errMsg: '2 is vermenigvuldigd met (l + b), niet opgeteld. Gebruik ÷ 2.' }
+              ]
+            },
+            no2: {
+              L: t => FRAC(V('P', t), '2'), R: t => `${V('l', t)} + ${V('b', t)}`,
+              hint: 'De haakjes zijn weg! Trek nu aan beide leden b af (− b).',
+              options: [
+                { label: '− b', ok: true, next: 'done', opLabel: '− b' },
+                { label: '+ b', ok: false, errMsg: 'Er staat + b. Gebruik − b om een nulpaar te maken.' },
+                { label: '÷ b', ok: false, errMsg: 'Tussen l en b staat een +, geen maal. Gebruik − b.' },
+                { label: '× 2', ok: false, errMsg: 'Dan ga je terug naar het begin!' }
+              ]
+            },
+            done: { L: t => `${FRAC(V('P', t), '2')} − ${V('b', t)}`, R: t => V('l', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f26', level: 3, domain: 'Meetkunde', hasBrackets: true,
+          context: 'Omtrek rechthoek (breedte)', target: 'b', plain: 'P = 2(l + b)', label: 'P = 2(l + b) (naar b)',
+          proof: 'Kies l = 5, b = 3 ⇒ P = 16. Omgevormd: b = 16/2 − 5 = 3 ✓',
+          states: {
+            start: {
+              L: t => V('P', t), R: t => `2 · ${P(`${V('l', t)} + ${V('b', t)}`)}`,
+              hint: 'Pel eerst de factor 2 vóór de haakjes af met ÷ 2.',
+              options: [
+                { label: '÷ 2', ok: true, next: 'no2', opLabel: '÷ 2' },
+                { label: '− l', ok: false, errMsg: 'Opgelet! De term l zit nog opgesloten binnen de haakjes. Werk eerst de factor 2 vóór de haakjes weg.' },
+                { label: '− 2', ok: false, errMsg: '2 is een factor vóór de haakjes. Gebruik ÷ 2.' },
+                { label: '× 2', ok: false, errMsg: 'Gebruik ÷ 2.' }
+              ]
+            },
+            no2: {
+              L: t => FRAC(V('P', t), '2'), R: t => `${V('l', t)} + ${V('b', t)}`,
+              hint: 'Trek nu aan beide leden l af (− l).',
+              options: [
+                { label: '− l', ok: true, next: 'done', opLabel: '− l' },
+                { label: '+ l', ok: false, errMsg: 'Gebruik − l.' },
+                { label: '÷ l', ok: false, errMsg: 'Tussen l en b staat een +, geen maal.' },
+                { label: '− b', ok: false, errMsg: 'Je wil b net alleen houden!' }
+              ]
+            },
+            done: { L: t => `${FRAC(V('P', t), '2')} − ${V('l', t)}`, R: t => V('b', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f27', level: 3, domain: 'Meetkunde', hasBrackets: true,
+          context: 'Oppervlakte trapezium (grote basis)', target: 'B', plain: 'A = ((B + b)·h) / 2', label: 'A = ((B+b)·h)/2 (naar B)',
+          proof: 'Kies B = 8, b = 4, h = 5 ⇒ A = 30. Omgevormd: B = (2·30)/5 − 4 = 8 ✓',
+          states: {
+            start: {
+              L: t => V('A', t), R: t => FRAC(`${P(`${V('B', t)} + ${V('b', t)}`)} · ${V('h', t)}`, '2'),
+              hint: 'Buitenste schil eerst: werk de noemer 2 weg met × 2.',
+              options: [
+                { label: '× 2', ok: true, next: 'no2', opLabel: '× 2' },
+                { label: '− b', ok: false, errMsg: 'Opgelet! b zit opgesloten binnen de haakjes én boven de breukstreep. Werk eerst de noemer 2 weg met × 2.' },
+                { label: '÷ h', ok: false, errMsg: 'Werk eerst de buitenste breuk (noemer 2) weg met × 2.' },
+                { label: '÷ 2', ok: false, errMsg: 'De noemer 2 werk je weg met × 2.' }
+              ]
+            },
+            no2: {
+              L: t => `2 · ${V('A', t)}`, R: t => `${P(`${V('B', t)} + ${V('b', t)}`)} · ${V('h', t)}`,
+              hint: 'Volgende schil: deel beide leden door de factor h (÷ h).',
+              options: [
+                { label: '÷ h', ok: true, next: 'noH', opLabel: '÷ h' },
+                { label: '− b', ok: false, errMsg: 'Opgelet! + b zit nog steeds opgesloten binnen de haakjes. Werk eerst de factor h weg met ÷ h.' },
+                { label: '− h', ok: false, errMsg: 'h is een factor naast de haakjes. Gebruik ÷ h.' },
+                { label: '× h', ok: false, errMsg: 'Gebruik ÷ h.' }
+              ]
+            },
+            noH: {
+              L: t => FRAC(`2 · ${V('A', t)}`, V('h', t)), R: t => `${V('B', t)} + ${V('b', t)}`,
+              hint: 'Nu zijn de haakjes weg! Trek aan beide leden b af (− b).',
+              options: [
+                { label: '− b', ok: true, next: 'done', opLabel: '− b' },
+                { label: '+ b', ok: false, errMsg: 'Gebruik − b.' },
+                { label: '÷ b', ok: false, errMsg: 'Tussen B en b staat een +, geen maal.' },
+                { label: '× h', ok: false, errMsg: 'Dan ga je een stap terug.' }
+              ]
+            },
+            done: { L: t => `${FRAC(`2 · ${V('A', t)}`, V('h', t))} − ${V('b', t)}`, R: t => V('B', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f28', level: 3, domain: 'Meetkunde', hasBrackets: true,
+          context: 'Oppervlakte trapezium (hoogte)', target: 'h', plain: 'A = ((B + b)·h) / 2', label: 'A = ((B+b)·h)/2 (naar h)',
+          proof: 'Kies B = 8, b = 4, h = 5 ⇒ A = 30. Omgevormd: h = (2·30)/(8+4) = 5 ✓',
+          states: {
+            start: {
+              L: t => V('A', t), R: t => FRAC(`${P(`${V('B', t)} + ${V('b', t)}`)} · ${V('h', t)}`, '2'),
+              hint: 'Werk eerst de noemer 2 weg met × 2.',
+              options: [
+                { label: '× 2', ok: true, next: 'no2', opLabel: '× 2' },
+                { label: '÷ 2', ok: false, errMsg: 'De noemer 2 werk je weg met × 2.' },
+                { label: '− B', ok: false, errMsg: 'Opgelet! B zit binnen de haakjes (B + b). Werk eerst de noemer 2 weg.' },
+                { label: '− b', ok: false, errMsg: 'Opgelet! b zit binnen de haakjes (B + b). Werk eerst de noemer 2 weg.' }
+              ]
+            },
+            no2: {
+              L: t => `2 · ${V('A', t)}`, R: t => `${P(`${V('B', t)} + ${V('b', t)}`)} · ${V('h', t)}`,
+              hint: 'Het hele pakketje (B + b) is vermenigvuldigd met h. Deel beide leden door (B + b)!',
+              options: [
+                { label: '÷ (B + b)', ok: true, next: 'done', opLabel: '÷ (B+b)' },
+                { label: '− (B + b)', ok: false, errMsg: 'Het pakketje (B + b) is vermenigvuldigd met h, niet opgeteld. Gebruik ÷ (B + b).' },
+                { label: '÷ B', ok: false, errMsg: 'Je mag niet zomaar één stukje uit de haakjes wegdelen. Deel door het volledige pakketje (B + b)!' },
+                { label: '÷ h', ok: false, errMsg: 'Je wil h net alleen krijgen!' }
+              ]
+            },
+            done: { L: t => FRAC(`2 · ${V('A', t)}`, `${V('B', t)} + ${V('b', t)}`), R: t => V('h', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f29', level: 3, domain: 'Fysica', hasBrackets: true,
+          context: 'Temperatuur (Celsius naar Fahrenheit)', target: 'F', plain: 'C = (5/9)(F − 32)', label: 'C = (5/9)(F − 32) (naar F)',
+          proof: 'Kies F = 68 ⇒ C = 20. Omgevormd: F = (9·20)/5 + 32 = 36 + 32 = 68 ✓',
+          states: {
+            start: {
+              L: t => V('C', t), R: t => `${FRAC('5', '9')} · ${P(`${V('F', t)} − 32`)}`,
+              hint: 'Pel eerst de breuk 5/9 vóór de haakjes af: doe × 9 (of ÷ 5).',
+              options: [
+                { label: '× 9', ok: true, next: 'no9', opLabel: '× 9' },
+                { label: '÷ 5', ok: true, next: 'no5', opLabel: '÷ 5' },
+                { label: '+ 32', ok: false, errMsg: 'Opgelet! − 32 zit nog opgesloten binnen de haakjes. Werk eerst de breuk 5/9 vóór de haakjes weg!' },
+                { label: '× 5', ok: false, errMsg: '5 staat in de teller, dus werk 5 weg met ÷ 5 (of begin met × 9).' }
+              ]
+            },
+            no9: {
+              L: t => `9 · ${V('C', t)}`, R: t => `5 · ${P(`${V('F', t)} − 32`)}`,
+              hint: 'Werk nu de factor 5 vóór de haakjes weg met ÷ 5.',
+              options: [
+                { label: '÷ 5', ok: true, next: 'flat', opLabel: '÷ 5' },
+                { label: '+ 32', ok: false, errMsg: 'Opgelet! − 32 zit nog steeds in de haakjes. Deel eerst door 5 (÷ 5).' },
+                { label: '− 5', ok: false, errMsg: '5 is een factor vóór de haakjes. Gebruik ÷ 5.' },
+                { label: '× 5', ok: false, errMsg: 'Gebruik ÷ 5.' }
+              ]
+            },
+            no5: {
+              L: t => FRAC(V('C', t), '5'), R: t => FRAC(P(`${V('F', t)} − 32`), '9'),
+              hint: 'Werk nu de noemer 9 weg met × 9.',
+              options: [
+                { label: '× 9', ok: true, next: 'flat', opLabel: '× 9' },
+                { label: '+ 32', ok: false, errMsg: 'Werk eerst de noemer 9 weg met × 9.' },
+                { label: '÷ 9', ok: false, errMsg: 'De noemer 9 werk je weg met × 9.' },
+                { label: '× 5', ok: false, errMsg: 'Dan ga je terug naar het begin.' }
+              ]
+            },
+            flat: {
+              L: t => FRAC(`9 · ${V('C', t)}`, '5'), R: t => `${V('F', t)} − 32`,
+              hint: 'De haakjes zijn weg! Tel nu 32 op aan beide leden (+ 32).',
+              options: [
+                { label: '+ 32', ok: true, next: 'done', opLabel: '+ 32' },
+                { label: '− 32', ok: false, errMsg: 'Er staat − 32. Gebruik + 32 om een nulpaar te maken.' },
+                { label: '÷ 32', ok: false, errMsg: '32 is afgetrokken van F, gebruik + 32.' },
+                { label: '× 5', ok: false, errMsg: 'Nu hoef je enkel nog + 32 te doen.' }
+              ]
+            },
+            done: { L: t => `${FRAC(`9 · ${V('C', t)}`, '5')} + 32`, R: t => V('F', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f30', level: 3, domain: 'Meetkunde', hasBrackets: true,
+          context: 'Som van hoeken van een n-hoek', target: 'n', plain: 'S = 180(n − 2)', label: 'S = 180(n − 2) (naar n)',
+          proof: 'Kies vijfhoek n = 5 ⇒ S = 540°. Omgevormd: n = 540/180 + 2 = 5 ✓',
+          states: {
+            start: {
+              L: t => V('S', t), R: t => `180 · ${P(`${V('n', t)} − 2`)}`,
+              hint: 'Pel eerst de factor 180 vóór de haakjes af met ÷ 180.',
+              options: [
+                { label: '÷ 180', ok: true, next: 'no180', opLabel: '÷ 180' },
+                { label: '+ 2', ok: false, errMsg: 'Opgelet! − 2 zit opgesloten binnen de haakjes. Werk eerst de factor 180 vóór de haakjes weg met ÷ 180.' },
+                { label: '− 180', ok: false, errMsg: '180 is een factor vóór de haakjes. Gebruik ÷ 180.' },
+                { label: '× 180', ok: false, errMsg: 'Gebruik ÷ 180.' }
+              ]
+            },
+            no180: {
+              L: t => FRAC(V('S', t), '180'), R: t => `${V('n', t)} − 2`,
+              hint: 'Tel nu aan beide leden 2 op (+ 2).',
+              options: [
+                { label: '+ 2', ok: true, next: 'done', opLabel: '+ 2' },
+                { label: '− 2', ok: false, errMsg: 'Er staat − 2. Gebruik + 2.' },
+                { label: '÷ 2', ok: false, errMsg: '2 is afgetrokken van n, gebruik + 2.' },
+                { label: '× 180', ok: false, errMsg: 'Dan ga je terug naar het begin.' }
+              ]
+            },
+            done: { L: t => `${FRAC(V('S', t), '180')} + 2`, R: t => V('n', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f31', level: 3, domain: 'Economie', hasBrackets: true,
+          context: 'Verkoopprijs met korting (beginprijs)', target: 'p', plain: 'P = p(1 − k)', label: 'P = p(1 − k) (naar p)',
+          proof: 'Kies p = 100, k = 0,2 ⇒ P = 80. Omgevormd: p = 80 / (1 − 0,2) = 100 ✓',
+          states: {
+            start: {
+              L: t => V('P', t), R: t => `${V('p', t)} · ${P(`1 − ${V('k', t)}`)}`,
+              hint: 'p is vermenigvuldigd met het hele pakketje (1 − k). Deel beide leden door (1 − k)!',
+              options: [
+                { label: '÷ (1 − k)', ok: true, next: 'done', opLabel: '÷ (1−k)' },
+                { label: '+ k', ok: false, errMsg: 'Opgelet! − k zit binnen de haakjes (1 − k). Deel in één keer door het volledige pakketje (1 − k).' },
+                { label: '− (1 − k)', ok: false, errMsg: 'Het pakketje (1 − k) is vermenigvuldigd met p, niet opgeteld.' },
+                { label: '÷ p', ok: false, errMsg: 'Je wil p net alleen krijgen!' }
+              ]
+            },
+            done: { L: t => FRAC(V('P', t), `1 − ${V('k', t)}`), R: t => V('p', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f32', level: 3, domain: 'Economie', hasBrackets: true,
+          context: 'Verkoopprijs met korting (kortingspercentage)', target: 'k', plain: 'P = p(1 − k)', label: 'P = p(1 − k) (naar k)',
+          proof: 'Kies p = 100, P = 80 ⇒ k = 1 − 80/100 = 0,2 (20%) ✓',
+          states: {
+            start: {
+              L: t => V('P', t), R: t => `${V('p', t)} · ${P(`1 − ${V('k', t)}`)}`,
+              hint: 'Pel eerst de factor p vóór de haakjes af met ÷ p.',
+              options: [
+                { label: '÷ p', ok: true, next: 'noP', opLabel: '÷ p' },
+                { label: '− 1', ok: false, errMsg: 'Opgelet! 1 zit opgesloten binnen de haakjes. Werk eerst de factor p weg met ÷ p.' },
+                { label: '+ k', ok: false, errMsg: 'Opgelet! − k zit binnen de haakjes. Deel eerst door p.' },
+                { label: '− p', ok: false, errMsg: 'p is een factor vóór de haakjes. Gebruik ÷ p.' }
+              ]
+            },
+            noP: {
+              L: t => FRAC(V('P', t), V('p', t)), R: t => `1 − ${V('k', t)}`,
+              hint: 'k heeft een minteken (− k). Doe eerst + k zodat k positief wordt!',
+              options: [
+                { label: '+ k', ok: true, next: 'posK', opLabel: '+ k' },
+                { label: '− 1', ok: false, errMsg: 'Tip: dan houd je − k over. Doe eerst + k zodat k positief wordt!' },
+                { label: '− k', ok: false, errMsg: 'Met − k krijg je − 2k. Gebruik + k.' },
+                { label: '× p', ok: false, errMsg: 'Dan ga je terug naar het begin.' }
+              ]
+            },
+            posK: {
+              L: t => `${FRAC(V('P', t), V('p', t))} + ${V('k', t)}`, R: t => '1',
+              hint: 'Trek nu de breuk P/p af van beide leden (− P/p).',
+              options: [
+                { label: '− P/p', ok: true, next: 'done', opLabel: '− P/p' },
+                { label: '+ P/p', ok: false, errMsg: 'Gebruik − P/p om de term weg te werken.' },
+                { label: '− 1', ok: false, errMsg: 'Zo verdwijnt P/p bij k niet.' },
+                { label: '− k', ok: false, errMsg: 'Dan ga je een stap terug.' }
+              ]
+            },
+            done: { L: t => V('k', t), R: t => `1 − ${FRAC(V('P', t), V('p', t))}`, isSolved: true }
+          }
+        },
+        {
+          id: 'f33', level: 3, domain: 'Economie', hasBrackets: true,
+          context: 'Prijs inclusief btw (nettoprijs)', target: 'N', plain: 'B = N(1 + t)', label: 'B = N(1 + t) (naar N)',
+          proof: 'Kies N = 100, t = 0,21 ⇒ B = 121. Omgevormd: N = 121 / 1,21 = 100 ✓',
+          states: {
+            start: {
+              L: t => V('B', t), R: t => `${V('N', t)} · ${P(`1 + ${V('t', t)}`)}`,
+              hint: 'Deel beide leden door het hele pakketje (1 + t).',
+              options: [
+                { label: '÷ (1 + t)', ok: true, next: 'done', opLabel: '÷ (1+t)' },
+                { label: '− (1 + t)', ok: false, errMsg: '(1 + t) is een factor bij N, geen opgetelde term. Gebruik ÷ (1 + t).' },
+                { label: '− t', ok: false, errMsg: 'Opgelet! t zit opgesloten binnen de haakjes. Deel door (1 + t).' },
+                { label: '÷ N', ok: false, errMsg: 'Je wil N net alleen krijgen!' }
+              ]
+            },
+            done: { L: t => FRAC(V('B', t), `1 + ${V('t', t)}`), R: t => V('N', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f34', level: 3, domain: 'Economie', hasBrackets: true,
+          context: 'Prijs inclusief btw (btw-tarief)', target: 't', plain: 'B = N(1 + t)', label: 'B = N(1 + t) (naar t)',
+          proof: 'Kies N = 100, B = 121 ⇒ t = 121/100 − 1 = 0,21 (21%) ✓',
+          states: {
+            start: {
+              L: t => V('B', t), R: t => `${V('N', t)} · ${P(`1 + ${V('t', t)}`)}`,
+              hint: 'Pel eerst de factor N vóór de haakjes af met ÷ N.',
+              options: [
+                { label: '÷ N', ok: true, next: 'noN', opLabel: '÷ N' },
+                { label: '− 1', ok: false, errMsg: 'Opgelet! 1 zit nog opgesloten binnen de haakjes. Deel eerst door N (÷ N).' },
+                { label: '− N', ok: false, errMsg: 'N is een factor vóór de haakjes. Gebruik ÷ N.' },
+                { label: '× N', ok: false, errMsg: 'Gebruik ÷ N.' }
+              ]
+            },
+            noN: {
+              L: t => FRAC(V('B', t), V('N', t)), R: t => `1 + ${V('t', t)}`,
+              hint: 'Trek nu aan beide leden 1 af (− 1).',
+              options: [
+                { label: '− 1', ok: true, next: 'done', opLabel: '− 1' },
+                { label: '+ 1', ok: false, errMsg: 'Gebruik − 1 om 1 weg te werken.' },
+                { label: '÷ 1', ok: false, errMsg: 'Delen door 1 verandert niets. Gebruik − 1.' },
+                { label: '× N', ok: false, errMsg: 'Dan ga je terug naar het begin.' }
+              ]
+            },
+            done: { L: t => `${FRAC(V('B', t), V('N', t))} − 1`, R: t => V('t', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f35', level: 3, domain: 'Fysica', hasBrackets: true,
+          context: 'Warmtehoeveelheid (eindtemperatuur)', target: 'T₂', plain: 'Q = m·c·(T₂ − T₁)', label: 'Q = m·c·(T₂ − T₁) (naar T₂)',
+          proof: 'Kies m = 2, c = 5, T₁ = 20, T₂ = 30 ⇒ Q = 100. Omgevormd: T₂ = 100/(2·5) + 20 = 30 ✓',
+          states: {
+            start: {
+              L: t => V('Q', t), R: t => `${V('m', t)} · ${V('c', t)} · ${P(`${V('T₂', t)} − ${V('T₁', t)}`)}`,
+              hint: 'Pel eerst de factoren m·c vóór de haakjes af met ÷ (m · c).',
+              options: [
+                { label: '÷ (m · c)', ok: true, next: 'noMC', opLabel: '÷ (m·c)' },
+                { label: '+ T₁', ok: false, errMsg: 'Opgelet! − T₁ zit nog opgesloten binnen de haakjes. Deel eerst door m · c!' },
+                { label: '− m · c', ok: false, errMsg: 'm · c is een factor vóór de haakjes, geen opgetelde term.' },
+                { label: '× (m · c)', ok: false, errMsg: 'Gebruik ÷ (m · c).' }
+              ]
+            },
+            noMC: {
+              L: t => FRAC(V('Q', t), `${V('m', t)} · ${V('c', t)}`), R: t => `${V('T₂', t)} − ${V('T₁', t)}`,
+              hint: 'De haakjes zijn weg! Tel nu T₁ op aan beide leden (+ T₁).',
+              options: [
+                { label: '+ T₁', ok: true, next: 'done', opLabel: '+ T₁' },
+                { label: '− T₁', ok: false, errMsg: 'Er staat − T₁. Gebruik + T₁ om een nulpaar te maken.' },
+                { label: '÷ T₁', ok: false, errMsg: 'Gebruik + T₁.' },
+                { label: '× (m · c)', ok: false, errMsg: 'Dan ga je terug naar het begin.' }
+              ]
+            },
+            done: { L: t => `${FRAC(V('Q', t), `${V('m', t)} · ${V('c', t)}`)} + ${V('T₁', t)}`, R: t => V('T₂', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f36', level: 3, domain: 'Algebra', hasBrackets: true,
+          context: 'Lineaire vergelijking met haakjes', target: 'x', plain: 'y = a(x − p)', label: 'y = a(x − p) (naar x)',
+          proof: 'Kies a = 3, x = 7, p = 2 ⇒ y = 15. Omgevormd: x = 15/3 + 2 = 7 ✓',
+          states: {
+            start: {
+              L: t => V('y', t), R: t => `${V('a', t)} · ${P(`${V('x', t)} − ${V('p', t)}`)}`,
+              hint: 'Pel eerst de factor a vóór de haakjes af met ÷ a.',
+              options: [
+                { label: '÷ a', ok: true, next: 'noA', opLabel: '÷ a' },
+                { label: '+ p', ok: false, errMsg: 'Opgelet! − p zit nog opgesloten binnen de haakjes. Deel eerst door a (÷ a).' },
+                { label: '− a', ok: false, errMsg: 'a is een factor vóór de haakjes. Gebruik ÷ a.' },
+                { label: '× a', ok: false, errMsg: 'Gebruik ÷ a.' }
+              ]
+            },
+            noA: {
+              L: t => FRAC(V('y', t), V('a', t)), R: t => `${V('x', t)} − ${V('p', t)}`,
+              hint: 'Tel nu p op aan beide leden (+ p).',
+              options: [
+                { label: '+ p', ok: true, next: 'done', opLabel: '+ p' },
+                { label: '− p', ok: false, errMsg: 'Er staat − p. Gebruik + p.' },
+                { label: '÷ p', ok: false, errMsg: 'Gebruik + p.' },
+                { label: '× a', ok: false, errMsg: 'Dan ga je terug naar het begin.' }
+              ]
+            },
+            done: { L: t => `${FRAC(V('y', t), V('a', t))} + ${V('p', t)}`, R: t => V('x', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f37', level: 3, domain: 'Fysica', hasBrackets: true,
+          context: 'Versnelling (teller als verborgen haakjes)', target: 'v', plain: 'a = (v − v₀) / t', label: 'a = (v − v₀)/t (naar v)',
+          proof: 'Kies v = 14, v₀ = 2, t = 4 ⇒ a = 3. Omgevormd: v = 3·4 + 2 = 14 ✓',
+          states: {
+            start: {
+              L: t => V('a', t), R: t => FRAC(`${V('v', t)} − ${V('v₀', t)}`, V('t', t)),
+              hint: 'Een breukstreep werkt als verborgen haakjes rond de teller! Werk eerst de noemer t weg met × t.',
+              options: [
+                { label: '× t', ok: true, next: 'noT', opLabel: '× t' },
+                { label: '+ v₀', ok: false, errMsg: 'Opgelet! − v₀ zit opgesloten in de teller boven de breukstreep (verborgen haakjes). Werk eerst de noemer t weg met × t!' },
+                { label: '÷ t', ok: false, errMsg: 'De noemer t werk je weg met × t.' },
+                { label: '− v₀', ok: false, errMsg: 'Werk eerst de noemer t weg met × t.' }
+              ]
+            },
+            noT: {
+              L: t => `${V('a', t)} · ${V('t', t)}`, R: t => `${V('v', t)} − ${V('v₀', t)}`,
+              hint: 'Tel nu aan beide leden v₀ op (+ v₀).',
+              options: [
+                { label: '+ v₀', ok: true, next: 'done', opLabel: '+ v₀' },
+                { label: '− v₀', ok: false, errMsg: 'Er staat − v₀. Gebruik + v₀.' },
+                { label: '÷ v₀', ok: false, errMsg: 'Gebruik + v₀.' },
+                { label: '÷ t', ok: false, errMsg: 'Dan ga je terug naar het begin.' }
+              ]
+            },
+            done: { L: t => `${V('a', t)} · ${V('t', t)} + ${V('v₀', t)}`, R: t => V('v', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f38', level: 3, domain: 'Algebra', hasBrackets: true,
+          context: 'Gemiddelde van twee getallen', target: 'a', plain: 'm = (a + b) / 2', label: 'm = (a + b)/2 (naar a)',
+          proof: 'Kies a = 6, b = 10 ⇒ m = 8. Omgevormd: a = 2·8 − 10 = 6 ✓',
+          states: {
+            start: {
+              L: t => V('m', t), R: t => FRAC(`${V('a', t)} + ${V('b', t)}`, '2'),
+              hint: 'De teller (a + b) zit als pakketje boven de breukstreep. Werk eerst de noemer 2 weg met × 2.',
+              options: [
+                { label: '× 2', ok: true, next: 'no2', opLabel: '× 2' },
+                { label: '− b', ok: false, errMsg: 'Opgelet! + b zit opgesloten boven de breukstreep. Werk eerst de noemer 2 weg met × 2!' },
+                { label: '÷ 2', ok: false, errMsg: 'De noemer 2 werk je weg met × 2.' },
+                { label: '+ b', ok: false, errMsg: 'Werk eerst de noemer 2 weg met × 2.' }
+              ]
+            },
+            no2: {
+              L: t => `2 · ${V('m', t)}`, R: t => `${V('a', t)} + ${V('b', t)}`,
+              hint: 'Trek nu aan beide leden b af (− b).',
+              options: [
+                { label: '− b', ok: true, next: 'done', opLabel: '− b' },
+                { label: '+ b', ok: false, errMsg: 'Er staat + b. Gebruik − b.' },
+                { label: '÷ b', ok: false, errMsg: 'Gebruik − b.' },
+                { label: '÷ 2', ok: false, errMsg: 'Dan ga je terug naar het begin.' }
+              ]
+            },
+            done: { L: t => `2 · ${V('m', t)} − ${V('b', t)}`, R: t => V('a', t), isSolved: true }
+          }
+        },
+
+        // ==================== NIVEAU 4: KWADRATEN & WORTELS (8) ====================
+        {
+          id: 'f39', level: 4, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Oppervlakte vierkant', target: 'z', plain: 'A = z²', label: 'A = z² (naar z)',
+          proof: 'Kies z = 5 ⇒ A = 25. Omgevormd: z = √25 = 5 ✓',
+          states: {
+            start: {
+              L: t => V('A', t), R: t => `${V('z', t)}<sup>2</sup>`,
+              hint: 'Het tegengestelde van kwadrateren (z²) is de vierkantswortel (√).',
+              options: [
+                { label: '√ beide leden', ok: true, next: 'done', opLabel: '√' },
+                { label: '÷ 2', ok: false, errMsg: 'Opgelet! z² betekent z · z, niet 2 · z. Gebruik √, niet ÷ 2.' },
+                { label: '− 2', ok: false, errMsg: '2 is een exponent, geen term. Gebruik √.' },
+                { label: '× 2', ok: false, errMsg: 'Gebruik √ om een kwadraat weg te werken.' }
+              ]
+            },
+            done: { L: t => SQRT(V('A', t)), R: t => V('z', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f40', level: 4, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Oppervlakte cirkel', target: 'r', plain: 'A = π · r²', label: 'A = π·r² (naar r)',
+          proof: 'Kies r = 3 ⇒ A = 9π. Omgevormd: r = √(9π/π) = 3 ✓',
+          states: {
+            start: {
+              L: t => V('A', t), R: t => `π · ${V('r', t)}<sup>2</sup>`,
+              hint: 'Isoleer eerst r² door te delen door π (÷ π).',
+              options: [
+                { label: '÷ π', ok: true, next: 'noPi', opLabel: '÷ π' },
+                { label: '√ beide leden', ok: false, errMsg: 'Isoleer eerst r² door te delen door π, neem pas daarna de wortel.' },
+                { label: '− π', ok: false, errMsg: 'π is een factor bij r². Gebruik ÷ π.' },
+                { label: '÷ 2', ok: false, errMsg: '2 is een exponent, geen factor.' }
+              ]
+            },
+            noPi: {
+              L: t => FRAC(V('A', t), 'π'), R: t => `${V('r', t)}<sup>2</sup>`,
+              hint: 'Neem nu de vierkantswortel van beide leden (√).',
+              options: [
+                { label: '√ beide leden', ok: true, next: 'done', opLabel: '√' },
+                { label: '÷ 2', ok: false, errMsg: 'Een kwadraat werk je weg met √, niet met ÷ 2.' },
+                { label: '× π', ok: false, errMsg: 'Dan ga je terug naar het begin.' },
+                { label: '÷ r', ok: false, errMsg: 'Gebruik √ om r uit r² te halen.' }
+              ]
+            },
+            done: { L: t => SQRT(FRAC(V('A', t), 'π')), R: t => V('r', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f41', level: 4, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Stelling van Pythagoras', target: 'a', plain: 'c² = a² + b²', label: 'c² = a² + b² (naar a)',
+          proof: 'Kies a = 3, b = 4 ⇒ c = 5. Omgevormd: a = √(25 − 16) = 3 ✓',
+          states: {
+            start: {
+              L: t => `${V('c', t)}<sup>2</sup>`, R: t => `${V('a', t)}<sup>2</sup> + ${V('b', t)}<sup>2</sup>`,
+              hint: 'Isoleer eerst a² door − b² te doen.',
+              options: [
+                { label: '− b²', ok: true, next: 'noB2', opLabel: '− b²' },
+                { label: '√ beide leden', ok: false, errMsg: 'Isoleer eerst a² met − b²! Je mag een wortel niet zomaar over een som splitsen.' },
+                { label: '+ b²', ok: false, errMsg: 'Gebruik − b².' },
+                { label: '÷ b²', ok: false, errMsg: 'Tussen a² en b² staat een +, geen maal.' }
+              ]
+            },
+            noB2: {
+              L: t => `${V('c', t)}<sup>2</sup> − ${V('b', t)}<sup>2</sup>`, R: t => `${V('a', t)}<sup>2</sup>`,
+              hint: 'Neem nu de vierkantswortel (√) van beide leden.',
+              options: [
+                { label: '√ beide leden', ok: true, next: 'done', opLabel: '√' },
+                { label: '÷ 2', ok: false, errMsg: 'Gebruik √ om a² weg te werken.' },
+                { label: '+ b²', ok: false, errMsg: 'Dan ga je terug naar het begin.' },
+                { label: '÷ a', ok: false, errMsg: 'Gebruik √.' }
+              ]
+            },
+            done: { L: t => SQRT(`${V('c', t)}<sup>2</sup> − ${V('b', t)}<sup>2</sup>`), R: t => V('a', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f42', level: 4, domain: 'Fysica', hasBrackets: false,
+          context: 'Kinetische energie', target: 'v', plain: 'E = (m · v²) / 2', label: 'E = (m·v²)/2 (naar v)',
+          proof: 'Kies m = 4, v = 3 ⇒ E = 18. Omgevormd: v = √((2·18)/4) = 3 ✓',
+          states: {
+            start: {
+              L: t => V('E', t), R: t => FRAC(`${V('m', t)} · ${V('v', t)}<sup>2</sup>`, '2'),
+              hint: 'Werk eerst de noemer 2 weg met × 2.',
+              options: [
+                { label: '× 2', ok: true, next: 'no2', opLabel: '× 2' },
+                { label: '√ beide leden', ok: false, errMsg: 'Isoleer eerst v² (eerst × 2, dan ÷ m) voordat je √ neemt.' },
+                { label: '÷ 2', ok: false, errMsg: 'De noemer 2 werk je weg met × 2.' },
+                { label: '− m', ok: false, errMsg: 'm is een factor, geen opgetelde term.' }
+              ]
+            },
+            no2: {
+              L: t => `2 · ${V('E', t)}`, R: t => `${V('m', t)} · ${V('v', t)}<sup>2</sup>`,
+              hint: 'Deel nu beide leden door m (÷ m).',
+              options: [
+                { label: '÷ m', ok: true, next: 'noM', opLabel: '÷ m' },
+                { label: '√ beide leden', ok: false, errMsg: 'Deel eerst nog door m zodat v² helemaal alleen staat.' },
+                { label: '− m', ok: false, errMsg: 'Gebruik ÷ m.' },
+                { label: '÷ 2', ok: false, errMsg: 'Dan ga je terug naar het begin.' }
+              ]
+            },
+            noM: {
+              L: t => FRAC(`2 · ${V('E', t)}`, V('m', t)), R: t => `${V('v', t)}<sup>2</sup>`,
+              hint: 'Laatste stap: neem de vierkantswortel (√) van beide leden.',
+              options: [
+                { label: '√ beide leden', ok: true, next: 'done', opLabel: '√' },
+                { label: '÷ 2', ok: false, errMsg: 'Gebruik √ om v² weg te werken.' },
+                { label: '× m', ok: false, errMsg: 'Dan ga je een stap terug.' },
+                { label: '÷ v', ok: false, errMsg: 'Gebruik √.' }
+              ]
+            },
+            done: { L: t => SQRT(FRAC(`2 · ${V('E', t)}`, V('m', t))), R: t => V('v', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f43', level: 4, domain: 'Fysica', hasBrackets: false,
+          context: 'Afstand bij vrije val', target: 't', plain: 's = (a · t²) / 2', label: 's = (a·t²)/2 (naar t)',
+          proof: 'Kies a = 10, t = 3 ⇒ s = 45. Omgevormd: t = √((2·45)/10) = 3 ✓',
+          states: {
+            start: {
+              L: t => V('s', t), R: t => FRAC(`${V('a', t)} · ${V('t', t)}<sup>2</sup>`, '2'),
+              hint: 'Werk eerst de noemer 2 weg met × 2.',
+              options: [
+                { label: '× 2', ok: true, next: 'no2', opLabel: '× 2' },
+                { label: '√ beide leden', ok: false, errMsg: 'Isoleer eerst t² voordat je √ neemt.' },
+                { label: '÷ 2', ok: false, errMsg: 'De noemer 2 werk je weg met × 2.' },
+                { label: '− a', ok: false, errMsg: 'Werk eerst de noemer 2 weg met × 2.' }
+              ]
+            },
+            no2: {
+              L: t => `2 · ${V('s', t)}`, R: t => `${V('a', t)} · ${V('t', t)}<sup>2</sup>`,
+              hint: 'Deel nu beide leden door a (÷ a).',
+              options: [
+                { label: '÷ a', ok: true, next: 'noA', opLabel: '÷ a' },
+                { label: '√ beide leden', ok: false, errMsg: 'Deel eerst door a zodat t² alleen staat.' },
+                { label: '− a', ok: false, errMsg: 'Gebruik ÷ a.' },
+                { label: '× a', ok: false, errMsg: 'Gebruik ÷ a.' }
+              ]
+            },
+            noA: {
+              L: t => FRAC(`2 · ${V('s', t)}`, V('a', t)), R: t => `${V('t', t)}<sup>2</sup>`,
+              hint: 'Neem nu de vierkantswortel (√) van beide leden.',
+              options: [
+                { label: '√ beide leden', ok: true, next: 'done', opLabel: '√' },
+                { label: '÷ 2', ok: false, errMsg: 'Gebruik √.' },
+                { label: '× a', ok: false, errMsg: 'Dan ga je een stap terug.' },
+                { label: '÷ t', ok: false, errMsg: 'Gebruik √.' }
+              ]
+            },
+            done: { L: t => SQRT(FRAC(`2 · ${V('s', t)}`, V('a', t))), R: t => V('t', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f44', level: 4, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Volume van een cilinder', target: 'r', plain: 'V = π · r² · h', label: 'V = π·r²·h (naar r)',
+          proof: 'Kies r = 2, h = 5 ⇒ V = 20π. Omgevormd: r = √(20π/(π·5)) = 2 ✓',
+          states: {
+            start: {
+              L: t => V('V', t), R: t => `π · ${V('r', t)}<sup>2</sup> · ${V('h', t)}`,
+              hint: 'Isoleer eerst r² door te delen door π · h.',
+              options: [
+                { label: '÷ (π · h)', ok: true, next: 'noPiH', opLabel: '÷ (π·h)' },
+                { label: '√ beide leden', ok: false, errMsg: 'Isoleer eerst r² door te delen door π · h.' },
+                { label: '− π', ok: false, errMsg: 'π is een factor, gebruik ÷.' },
+                { label: '− h', ok: false, errMsg: 'h is een factor, gebruik ÷.' }
+              ]
+            },
+            noPiH: {
+              L: t => FRAC(V('V', t), `π · ${V('h', t)}`), R: t => `${V('r', t)}<sup>2</sup>`,
+              hint: 'Neem nu de vierkantswortel (√) van beide leden.',
+              options: [
+                { label: '√ beide leden', ok: true, next: 'done', opLabel: '√' },
+                { label: '÷ 2', ok: false, errMsg: 'Gebruik √ om r² weg te werken.' },
+                { label: '× (π · h)', ok: false, errMsg: 'Dan ga je terug naar het begin.' },
+                { label: '÷ r', ok: false, errMsg: 'Gebruik √.' }
+              ]
+            },
+            done: { L: t => SQRT(FRAC(V('V', t), `π · ${V('h', t)}`)), R: t => V('r', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f45', level: 4, domain: 'Fysica', hasBrackets: false,
+          context: 'Elektrisch vermogen (stroomsterkte)', target: 'I', plain: 'P = I² · R', label: 'P = I²·R (naar I)',
+          proof: 'Kies I = 3, R = 4 ⇒ P = 36. Omgevormd: I = √(36/4) = 3 ✓',
+          states: {
+            start: {
+              L: t => V('P', t), R: t => `${V('I', t)}<sup>2</sup> · ${V('R', t)}`,
+              hint: 'Isoleer eerst I² door te delen door R (÷ R).',
+              options: [
+                { label: '÷ R', ok: true, next: 'noR', opLabel: '÷ R' },
+                { label: '√ beide leden', ok: false, errMsg: 'Deel eerst door R zodat I² alleen staat.' },
+                { label: '− R', ok: false, errMsg: 'R is een factor. Gebruik ÷ R.' },
+                { label: '÷ 2', ok: false, errMsg: '2 is een exponent, geen factor.' }
+              ]
+            },
+            noR: {
+              L: t => FRAC(V('P', t), V('R', t)), R: t => `${V('I', t)}<sup>2</sup>`,
+              hint: 'Neem nu de vierkantswortel (√) van beide leden.',
+              options: [
+                { label: '√ beide leden', ok: true, next: 'done', opLabel: '√' },
+                { label: '÷ 2', ok: false, errMsg: 'Gebruik √.' },
+                { label: '× R', ok: false, errMsg: 'Dan ga je terug naar het begin.' },
+                { label: '÷ I', ok: false, errMsg: 'Gebruik √.' }
+              ]
+            },
+            done: { L: t => SQRT(FRAC(V('P', t), V('R', t))), R: t => V('I', t), isSolved: true }
+          }
+        },
+        {
+          id: 'f46', level: 4, domain: 'Meetkunde', hasBrackets: false,
+          context: 'Totale oppervlakte kubus', target: 'z', plain: 'A = 6 · z²', label: 'A = 6·z² (naar z)',
+          proof: 'Kies z = 3 ⇒ A = 54. Omgevormd: z = √(54/6) = 3 ✓',
+          states: {
+            start: {
+              L: t => V('A', t), R: t => `6 · ${V('z', t)}<sup>2</sup>`,
+              hint: 'Isoleer eerst z² door beide leden te delen door 6 (÷ 6).',
+              options: [
+                { label: '÷ 6', ok: true, next: 'no6', opLabel: '÷ 6' },
+                { label: '√ beide leden', ok: false, errMsg: 'Deel eerst door 6 zodat z² alleen staat.' },
+                { label: '− 6', ok: false, errMsg: '6 is een factor. Gebruik ÷ 6.' },
+                { label: '÷ 2', ok: false, errMsg: '2 is een exponent, geen factor.' }
+              ]
+            },
+            no6: {
+              L: t => FRAC(V('A', t), '6'), R: t => `${V('z', t)}<sup>2</sup>`,
+              hint: 'Neem nu de vierkantswortel (√) van beide leden.',
+              options: [
+                { label: '√ beide leden', ok: true, next: 'done', opLabel: '√' },
+                { label: '÷ 2', ok: false, errMsg: 'Gebruik √.' },
+                { label: '× 6', ok: false, errMsg: 'Dan ga je terug naar het begin.' },
+                { label: '÷ z', ok: false, errMsg: 'Gebruik √.' }
+              ]
+            },
+            done: { L: t => SQRT(FRAC(V('A', t), '6')), R: t => V('z', t), isSolved: true }
+          }
+        }
+      ];
+    }
+
+    const FORMULAS = buildFormulas();
+    const FORMULA_BY_ID = Object.fromEntries(FORMULAS.map(f => [f.id, f]));
+
+    // =========================================================================
+    // 3. GENERIEKE RENDERERS VOOR FORMULE, STAPPENLOG & KLIKBARE KNOPPEN
+    // =========================================================================
+    function renderFormulaPairHTML(formula, stateKey, swapped) {
+      const st = formula.states[stateKey];
+      const L = st.L(formula.target);
+      const R = st.R(formula.target);
+      return `<span class="math-expr">${swapped ? R : L}</span> <span class="eq-symbol">=</span> <span class="math-expr">${swapped ? L : R}</span>`;
+    }
+
+    function renderStepsLogHTML(containerId, logArr) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (!logArr || logArr.length === 0) { el.classList.add('hidden'); return; }
+      el.classList.remove('hidden');
+      el.innerHTML = `
+        <div class="steps-log-title">Stappenlogboek</div>
+        ${logArr.map(row => `
+          <div class="step-row">
+            <div>${row.html}</div>
+            ${row.op ? `<span class="step-op-pill">| ${row.op}</span>` : ''}
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderActionButtons(mountId, handlerName, swapHandlerName, formula, stateKey) {
+      const mount = document.getElementById(mountId);
+      if (!mount) return;
+      const st = formula.states[stateKey];
+      if (!st || st.isSolved) { mount.innerHTML = ''; return; }
+
+      mount.innerHTML = `
+        <div class="action-panel">
+          <div class="action-panel-title">Kies de volgende balansbewerking (in beide leden):</div>
+          <div class="action-grid">
+            ${st.options.map((opt, idx) => `
+              <button type="button" class="step-btn" onclick="${handlerName}(${idx})">${opt.label}</button>
+            `).join('')}
+            <button type="button" class="step-btn swap-btn" onclick="${swapHandlerName}()">↔ Wissel leden</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. THEMA, PRINT, ZOEKFUNCTIE, MODUS & RESET
+    // =========================================================================
+    let currentMode = 'leerpad';
+    let toastTimer = null;
+
+    function initTheme() {
+      applyTheme(localStorage.getItem('wico-formules-theme') || 'light');
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('theme-toggle-btn').textContent = t === 'dark' ? '☀ Licht' : '☾ Donker';
+      localStorage.setItem('wico-formules-theme', t);
+    }
+
+    function toggleTheme() {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    function printCheatSheet() {
+      document.getElementById('cheat-sheet-details').open = true;
+      setTimeout(() => window.print(), 100);
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('#mode-chips .chip').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.getElementById('mode-leerpad').classList.toggle('hidden', mode !== 'leerpad');
+      document.getElementById('mode-arena').classList.toggle('hidden', mode !== 'arena');
+      document.getElementById('mode-lab').classList.toggle('hidden', mode !== 'lab');
+
+      // Toon Oefenarena-opties (Niveau & Rondelengte) enkel wanneer Oefenarena actief is
+      document.getElementById('hero-arena-options').classList.toggle('hidden', mode !== 'arena');
+      document.getElementById('hero-leerpad-info').classList.toggle('hidden', mode !== 'leerpad');
+      document.getElementById('hero-lab-info').classList.toggle('hidden', mode !== 'lab');
+
+      if (mode === 'leerpad') renderLesson();
+      else if (mode === 'arena') {
+        if (!arena.started) startArenaRound();
+        else renderArena();
+      } else if (mode === 'lab') {
+        renderLab();
+      }
+    }
+
+    // Zoekbalk (/ sneltoets) filtert Spiekbriefje-tabel
+    function handleGlobalSearch() {
+      const val = document.getElementById('global-search').value.trim();
+      document.getElementById('search-kbd').style.display = val ? 'none' : 'inline-block';
+      document.getElementById('search-clear').classList.toggle('show', !!val);
+      renderCheatTable(val);
+      if (val) document.getElementById('cheat-sheet-details').open = true;
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById('global-search').value = '';
+      handleGlobalSearch();
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
+        e.preventDefault();
+        document.getElementById('global-search').focus();
+      }
+    });
+
+    function renderCheatTable(query = '') {
+      const q = query.toLowerCase();
+      const filtered = FORMULAS.filter(f =>
+        !q ||
+        f.context.toLowerCase().includes(q) ||
+        f.domain.toLowerCase().includes(q) ||
+        f.plain.toLowerCase().includes(q) ||
+        f.label.toLowerCase().includes(q) ||
+        (q.includes('haak') && f.hasBrackets)
+      );
+      document.getElementById('table-count').textContent = filtered.length;
+      document.getElementById('cheat-formula-tbody').innerHTML = filtered.map(f => `
+        <tr>
+          <td><strong>${f.context}</strong></td>
+          <td>${f.domain}${f.hasBrackets ? ' · ()' : ''}</td>
+          <td>${LEVEL_NAMES[f.level]}</td>
+          <td style="font-family:'Montserrat',sans-serif; font-weight:700;">${f.label}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Geen formules gevonden voor "${query}".</td></tr>`;
+    }
+
+    function showToast(msg) {
+      const b = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      b.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => b.classList.remove('show'), 3600);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.add('open'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.remove('open'); }
+
+    function confirmClearAllProgress() {
+      try { localStorage.removeItem('wico-formules-v2-progress'); } catch (e) {}
+      lessonState.completed = new Set();
+      lessonState.lessonIdx = 0;
+      lessonState.stepIdx = 0;
+
+      stopArenaTimer();
+      closeSummaryModal();
+      arena.started = false;
+      arena.score = 0;
+      arena.streak = 0;
+      arena.bestStreak = 0;
+
+      labReset();
+      closeResetModal();
+      switchMode('leerpad');
+      showToast('Alle vooruitgang is gewist. Je begint opnieuw!');
+    }
+
+    // =========================================================================
+    // 5. MODUS 1: LEERPAD (6 LESSEN, INCLUSIEF LES 5: HAAKJES / SCHILLEN)
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: 1, shortTitle: 'Optellen & aftrekken', title: 'Les 1: Optellen & aftrekken',
+        steps: [
+          {
+            type: 'choice', formulaId: 'f2',
+            prompt: 'In een serieschakeling geldt <strong>U = U₁ + U₂</strong>. We willen <strong>U₂</strong> isoleren. Welke balansbewerking pas je toe?',
+            choices: [
+              { text: 'Trek aan beide leden U₁ af (− U₁)', correct: true, feedback: 'Precies! Met − U₁ maak je een nulpaar zodat U − U₁ = U₂ overblijft.' },
+              { text: 'Deel beide leden door U₁ (÷ U₁)', correct: false, feedback: 'Let op: tussen U₁ en U₂ staat een +, geen maal. Gebruik − U₁.' }
+            ]
+          },
+          { type: 'interactive', formulaId: 'f3', prompt: 'Jouw beurt! Vorm <strong>W = O − K</strong> om naar <strong>O</strong>.' },
+          { type: 'interactive', formulaId: 'f1', prompt: 'Vorm de omtrek <strong>P = a + b + c</strong> in twee stappen om naar <strong>b</strong>.' }
+        ]
+      },
+      {
+        id: 2, shortTitle: 'Vermenigvuldigen', title: 'Les 2: Vermenigvuldigen (Factoren wegwerken)',
+        steps: [
+          {
+            type: 'choice', formulaId: 'f5',
+            prompt: 'In <strong>s = v · t</strong> zijn v en t met elkaar vermenigvuldigd. Hoe werk je <strong>v</strong> weg?',
+            choices: [
+              { text: 'Trek v af (− v)', correct: false, feedback: 'Pas op: tussen v en t staat een maalteken. Met − v verdwijnt de factor v niet.' },
+              { text: 'Deel beide leden door v (÷ v)', correct: true, feedback: 'Juist! De tegengestelde bewerking van vermenigvuldigen is delen: s / v = t.' }
+            ]
+          },
+          { type: 'interactive', formulaId: 'f6', prompt: 'Vorm <strong>A = l · b</strong> om naar <strong>b</strong>.' },
+          { type: 'interactive', formulaId: 'f7', prompt: 'Vorm de wet van Ohm <strong>U = R · I</strong> om naar <strong>I</strong>.' }
+        ]
+      },
+      {
+        id: 3, shortTitle: 'Breuken & noemer-truc', title: 'Les 3: Breuken & de noemer-truc',
+        steps: [
+          { type: 'interactive', formulaId: 'f10', prompt: 'Eerst de teller: vorm <strong>v = s / t</strong> om naar <strong>s</strong>.' },
+          {
+            type: 'choice', formulaId: 'f11',
+            prompt: 'Valkuil-check! Nu staat <strong>t</strong> in de <strong>NOEMER</strong> van <strong>v = s / t</strong>. Wat doe je eerst?',
+            choices: [
+              { text: 'Deel door s (÷ s)', correct: false, feedback: 'Valkuil! Dan krijg je v/s = 1/t. Vermenigvuldig eerst met de noemer t!' },
+              { text: 'Vermenigvuldig met t (× t)', correct: true, feedback: 'Top! Door × t verdwijnt de breuk en krijg je v · t = s. Daarna deel je door v.' }
+            ]
+          },
+          { type: 'interactive', formulaId: 'f12', prompt: 'Pas de noemer-truc zelf toe op massadichtheid <strong>ρ = m / V</strong> (zoek <strong>V</strong>).' }
+        ]
+      },
+      {
+        id: 4, shortTitle: 'Combinaties (2 stappen)', title: 'Les 4: Combinaties in 2 stappen',
+        steps: [
+          {
+            type: 'choice', formulaId: 'f17',
+            prompt: 'In <strong>y = m · x + q</strong> willen we <strong>x</strong> vrijmaken. Welke stap doe je eerst?',
+            choices: [
+              { text: 'Eerst − q (losse term wegwerken)', correct: true, feedback: 'Juist! Werk altijd in omgekeerde volgorde: eerst losse termen (+ / −), dan factoren (· / ÷).' },
+              { text: 'Eerst ÷ m', correct: false, errMsg: '', feedback: 'Als je meteen deelt door m, krijg je een breuk rond q. Werk eerst + q weg!' }
+            ]
+          },
+          { type: 'interactive', formulaId: 'f18', prompt: 'Vorm <strong>v = v₀ + a · t</strong> om naar <strong>t</strong>.' },
+          { type: 'interactive', formulaId: 'f20', prompt: 'Vorm <strong>P = 2·l + 2·b</strong> om naar <strong>l</strong>.' }
+        ]
+      },
+      {
+        id: 5, shortTitle: 'Formules met haakjes', title: 'Les 5: Formules met haakjes — De schillen-methode',
+        steps: [
+          {
+            type: 'choice', formulaId: 'f25',
+            visualExtra: `<div class="onion-box"><span>Buitenste schil: <strong>2 ·</strong></span> <span class="onion-inner">Gesloten pakketje: <strong>(l + b)</strong></span></div>`,
+            prompt: 'Haakjes vormen een <strong>gesloten pakketje</strong>. In <strong>P = 2(l + b)</strong> wil je <strong>l</strong> isoleren. Mag je meteen <strong>− b</strong> doen?',
+            choices: [
+              { text: 'Nee, pel eerst de buitenste schil (÷ 2) af', correct: true, feedback: 'Precies! Door eerst ÷ 2 te doen gaan de haakjes open: P/2 = l + b. Pas daarna doe je − b. (Merk op: P/2 − b is exact gelijk aan (P − 2b)/2!)' },
+              { text: 'Ja, ik trek meteen b af (− b)', correct: false, feedback: 'Opgelet! De term + b zit nog opgesloten binnen de haakjes en wordt met 2 vermenigvuldigd. Pel eerst de factor 2 af met ÷ 2!' }
+            ]
+          },
+          { type: 'interactive', formulaId: 'f25', prompt: 'Oefen de schillen-methode: vorm <strong>P = 2(l + b)</strong> stap voor stap om naar <strong>l</strong>.' },
+          { type: 'interactive', formulaId: 'f27', prompt: 'Twee schillen! Vorm de oppervlakte van een trapezium <strong>A = ((B + b)·h) / 2</strong> om naar <strong>B</strong>.' },
+          { type: 'interactive', formulaId: 'f29', prompt: 'Breuk vóór haakjes: vorm <strong>C = (5/9)(F − 32)</strong> om naar <strong>F</strong>.' }
+        ]
+      },
+      {
+        id: 6, shortTitle: 'Kwadraten & wortels', title: 'Les 6: Kwadraten & wortels',
+        steps: [
+          { type: 'interactive', formulaId: 'f39', prompt: 'Vorm de oppervlakte van een vierkant <strong>A = z²</strong> om naar <strong>z</strong>.' },
+          {
+            type: 'choice', formulaId: 'f40',
+            prompt: 'In <strong>A = π · r²</strong> willen we <strong>r</strong> vinden. Wat doe je eerst?',
+            choices: [
+              { text: 'Eerst ÷ π zodat r² alleen staat, daarna √', correct: true, feedback: 'Helemaal juist! Isoleer altijd eerst het kwadraat en neem pas op het einde de vierkantswortel.' },
+              { text: 'Meteen √ van beide leden nemen', correct: false, feedback: 'Niet handig: dan blijft π onder de wortel naast r staan. Deel eerst door π!' }
+            ]
+          },
+          { type: 'interactive', formulaId: 'f42', prompt: 'Laatste uitdaging: vorm kinetische energie <strong>E = (m · v²) / 2</strong> om naar <strong>v</strong>.' }
+        ]
+      }
+    ];
+
+    let lessonState = {
+      lessonIdx: 0,
+      stepIdx: 0,
+      completed: new Set(JSON.parse(localStorage.getItem('wico-formules-v2-progress') || '[]')),
+      stateKey: 'start',
+      swapped: false,
+      log: [],
+      stepDone: false
+    };
+
+    function renderLessonNav() {
+      document.getElementById('lesson-nav-grid').innerHTML = LESSONS.map((l, idx) => {
+        const done = lessonState.completed.has(l.id);
+        return `
+          <button class="lesson-pill ${idx === lessonState.lessonIdx ? 'active' : ''} ${done ? 'done' : ''}" onclick="selectLesson(${idx})">
+            <div class="lesson-pill-top"><span>Les ${l.id}</span><span class="check">${done ? '✓' : '○'}</span></div>
+            <strong>${l.shortTitle}</strong>
+          </button>
+        `;
+      }).join('');
+      const pct = Math.round((lessonState.completed.size / LESSONS.length) * 100);
+      const progressText = `${lessonState.completed.size} van ${LESSONS.length} lessen voltooid`;
+      document.getElementById('lesson-progress-text').textContent = progressText;
+      document.getElementById('lesson-total-progress').style.width = `${pct}%`;
+
+      const heroText = document.getElementById('hero-lesson-progress-text');
+      const heroFill = document.getElementById('hero-lesson-progress-fill');
+      if (heroText) heroText.textContent = progressText;
+      if (heroFill) heroFill.style.width = `${pct}%`;
+    }
+
+    function selectLesson(idx) {
+      lessonState.lessonIdx = idx;
+      lessonState.stepIdx = 0;
+      renderLesson();
+    }
+
+    function renderLesson() {
+      renderLessonNav();
+      const lesson = LESSONS[lessonState.lessonIdx];
+      const step = lesson.steps[lessonState.stepIdx];
+      const formula = FORMULA_BY_ID[step.formulaId];
+
+      lessonState.stateKey = 'start';
+      lessonState.swapped = false;
+      lessonState.stepDone = false;
+      lessonState.log = [{ html: renderFormulaPairHTML(formula, 'start', false), op: '' }];
+
+      document.getElementById('lesson-step-dots').innerHTML = lesson.steps.map((_, i) => {
+        const cls = i < lessonState.stepIdx ? 'done' : (i === lessonState.stepIdx ? 'active' : '');
+        return `<div class="step-dot ${cls}"></div>`;
+      }).join('');
+
+      document.getElementById('lesson-badge').textContent = `Les ${lesson.id} · Stap ${lessonState.stepIdx + 1} van ${lesson.steps.length}`;
+      document.getElementById('lesson-title').textContent = lesson.title;
+      document.getElementById('lesson-prompt').innerHTML = step.prompt;
+
+      const extraEl = document.getElementById('lesson-visual-extra');
+      if (step.visualExtra) {
+        extraEl.innerHTML = step.visualExtra;
+        extraEl.classList.remove('hidden');
+      } else {
+        extraEl.classList.add('hidden');
+      }
+
+      document.getElementById('lesson-task-banner').innerHTML = `
+        <span class="context-badge">${formula.domain} · ${formula.context}</span>
+        <span>Vorm om naar ${V(formula.target, formula.target)}</span>
+      `;
+      document.getElementById('lesson-feedback').innerHTML = '';
+      document.getElementById('btn-lesson-next').classList.add('hidden');
+
+      updateLessonStage();
+
+      if (step.type === 'choice') {
+        document.getElementById('lesson-steps-log').classList.add('hidden');
+        document.getElementById('lesson-interaction').innerHTML = `
+          <div class="choice-grid">
+            ${step.choices.map((c, i) => `<button class="choice-card" id="lc-${i}" onclick="handleLessonChoice(${i})">${c.text}</button>`).join('')}
+          </div>
+        `;
+      } else {
+        renderActionButtons('lesson-interaction', 'lessonClickOption', 'lessonSwapSides', formula, lessonState.stateKey);
+      }
+    }
+
+    function updateLessonStage(animType = '', opLabel = '') {
+      const step = LESSONS[lessonState.lessonIdx].steps[lessonState.stepIdx];
+      const formula = FORMULA_BY_ID[step.formulaId];
+      renderMiniBalanceSVG('lesson-svg-wrap', animType, opLabel);
+      const box = document.getElementById('lesson-formula-box');
+      box.innerHTML = renderFormulaPairHTML(formula, lessonState.stateKey, lessonState.swapped);
+      box.classList.remove('pulse-ok', 'pulse-err');
+      if (animType === 'ok') box.classList.add('pulse-ok');
+      if (animType === 'err') box.classList.add('pulse-err');
+      if (step.type === 'interactive') renderStepsLogHTML('lesson-steps-log', lessonState.log);
+    }
+
+    function handleLessonChoice(idx) {
+      if (lessonState.stepDone) return;
+      const step = LESSONS[lessonState.lessonIdx].steps[lessonState.stepIdx];
+      const c = step.choices[idx];
+      if (c.correct) {
+        lessonState.stepDone = true;
+        document.getElementById(`lc-${idx}`).classList.add('correct');
+        updateLessonStage('ok');
+        document.getElementById('lesson-feedback').innerHTML = `<div class="feedback-box ok"><span>✅</span><div>${c.feedback}</div></div>`;
+        document.getElementById('btn-lesson-next').classList.remove('hidden');
+      } else {
+        document.getElementById(`lc-${idx}`).classList.add('wrong');
+        updateLessonStage('err');
+        document.getElementById('lesson-feedback').innerHTML = `<div class="feedback-box err"><span>⚠️</span><div>${c.feedback}</div></div>`;
+      }
+    }
+
+    function lessonSwapSides() {
+      if (lessonState.stepDone) return;
+      const f = FORMULA_BY_ID[LESSONS[lessonState.lessonIdx].steps[lessonState.stepIdx].formulaId];
+      lessonState.swapped = !lessonState.swapped;
+      lessonState.log[lessonState.log.length - 1].op = '↔ wissel';
+      lessonState.log.push({ html: renderFormulaPairHTML(f, lessonState.stateKey, lessonState.swapped), op: '' });
+      updateLessonStage('ok', '↔');
+    }
+
+    function lessonClickOption(optIdx) {
+      if (lessonState.stepDone) return;
+      const f = FORMULA_BY_ID[LESSONS[lessonState.lessonIdx].steps[lessonState.stepIdx].formulaId];
+      const opt = f.states[lessonState.stateKey].options[optIdx];
+
+      if (!opt.ok) {
+        updateLessonStage('err');
+        document.getElementById('lesson-feedback').innerHTML = `<div class="feedback-box err"><span>⚠️</span><div>${opt.errMsg}</div></div>`;
+        return;
+      }
+
+      lessonState.stateKey = opt.next;
+      lessonState.log[lessonState.log.length - 1].op = opt.opLabel;
+      lessonState.log.push({ html: renderFormulaPairHTML(f, lessonState.stateKey, lessonState.swapped), op: '' });
+      updateLessonStage('ok', opt.opLabel);
+
+      if (f.states[lessonState.stateKey].isSolved) {
+        lessonState.stepDone = true;
+        document.getElementById('lesson-interaction').innerHTML = '';
+        document.getElementById('lesson-feedback').innerHTML = `
+          <div class="feedback-box ok"><span>🎉</span><div>Knap opgelost! <strong>${f.target}</strong> staat helemaal alleen.</div></div>
+          <div class="proef-box"><strong>✓ Getallenproef:</strong> ${f.proof}</div>
+        `;
+        document.getElementById('btn-lesson-next').classList.remove('hidden');
+      } else {
+        document.getElementById('lesson-feedback').innerHTML = `<div class="feedback-box ok"><span>👍</span><div>Goede stap (${opt.opLabel})! Ga verder tot <strong>${f.target}</strong> alleen staat.</div></div>`;
+        renderActionButtons('lesson-interaction', 'lessonClickOption', 'lessonSwapSides', f, lessonState.stateKey);
+      }
+    }
+
+    function nextLessonStep() {
+      const lesson = LESSONS[lessonState.lessonIdx];
+      if (lessonState.stepIdx < lesson.steps.length - 1) {
+        lessonState.stepIdx++;
+        renderLesson();
+      } else {
+        lessonState.completed.add(lesson.id);
+        localStorage.setItem('wico-formules-v2-progress', JSON.stringify([...lessonState.completed]));
+        if (lessonState.lessonIdx < LESSONS.length - 1) {
+          lessonState.lessonIdx++;
+          lessonState.stepIdx = 0;
+          renderLesson();
+        } else {
+          renderLessonNav();
+          document.getElementById('lesson-feedback').innerHTML = `<div class="feedback-box ok"><span>🏆</span><div>Alle 6 lessen voltooid! Klaar voor de <strong>Oefenarena</strong>?</div></div>`;
+          document.getElementById('btn-lesson-next').classList.add('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. MODUS 2: OEFENARENA (46 FORMULES, NIVEAU + DOMEINFILTERS)
+    // =========================================================================
+    let arena = {
+      started: false,
+      level: 1,
+      domainFilter: 'Alle',
+      roundLen: 5,
+      queue: [],
+      qIdx: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      perfectCount: 0,
+      answeredCount: 0,
+      hadMistake: false,
+      mistakes: [],
+      stateKey: 'start',
+      swapped: false,
+      log: [],
+      solved: false,
+      timerSec: 0,
+      timerId: null
+    };
+
+    function getFilteredArenaPool() {
+      return FORMULAS.filter(f => {
+        const lvlOk = arena.level === 'mix' || f.level === arena.level;
+        const domOk = arena.domainFilter === 'Alle'
+          || (arena.domainFilter === 'Haakjes' ? f.hasBrackets : f.domain === arena.domainFilter);
+        return lvlOk && domOk;
+      });
+    }
+
+    function updateFilterCounter() {
+      const pool = getFilteredArenaPool();
+      document.getElementById('filter-count-pill').textContent = `${pool.length} ${pool.length === 1 ? 'formule' : 'formules'} beschikbaar`;
+    }
+
+    function setArenaLevel(lvl) {
+      arena.level = lvl;
+      document.querySelectorAll('#hero-level-chips .chip').forEach(c => c.classList.toggle('active', String(c.dataset.lvl) === String(lvl)));
+      updateFilterCounter();
+      if (currentMode === 'arena') startArenaRound();
+    }
+
+    function setArenaLength(len) {
+      arena.roundLen = len;
+      document.querySelectorAll('#hero-len-chips .chip').forEach(c => c.classList.toggle('active', String(c.dataset.len) === String(len)));
+      if (currentMode === 'arena') startArenaRound();
+    }
+
+    function setDomainFilter(dom) {
+      arena.domainFilter = dom;
+      if (dom === 'Haakjes' && arena.level !== 3 && arena.level !== 'mix') {
+        arena.level = 'mix';
+        document.querySelectorAll('#hero-level-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.lvl === 'mix'));
+      }
+      document.querySelectorAll('#domain-filter-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.dom === dom));
+      updateFilterCounter();
+      startArenaRound();
+    }
+
+    function clearArenaFilters() {
+      arena.domainFilter = 'Alle';
+      arena.level = 'mix';
+      document.querySelectorAll('#domain-filter-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.dom === 'Alle'));
+      document.querySelectorAll('#hero-level-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.lvl === 'mix'));
+      updateFilterCounter();
+      startArenaRound();
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startArenaRound(customQueue = null) {
+      stopArenaTimer();
+      arena.started = true;
+      arena.qIdx = 0;
+      arena.score = 0;
+      arena.streak = 0;
+      arena.bestStreak = 0;
+      arena.perfectCount = 0;
+      arena.answeredCount = 0;
+      arena.mistakes = [];
+      arena.timerSec = 0;
+
+      if (customQueue && customQueue.length > 0) {
+        arena.queue = shuffle(customQueue);
+      } else {
+        let pool = getFilteredArenaPool();
+        if (pool.length === 0) {
+          pool = FORMULAS;
+          showToast('Geen formules voor deze combinatie — alle formules geladen.');
+        }
+        const targetLen = arena.roundLen === 'all' ? pool.length : arena.roundLen;
+        let q = [];
+        while (q.length < targetLen) q = q.concat(shuffle(pool));
+        arena.queue = q.slice(0, targetLen);
+      }
+
+      updateFilterCounter();
+      arena.timerId = setInterval(() => {
+        arena.timerSec++;
+        const m = String(Math.floor(arena.timerSec / 60)).padStart(2, '0');
+        const s = String(arena.timerSec % 60).padStart(2, '0');
+        document.getElementById('hud-timer').textContent = `⏱️ ${m}:${s}`;
+      }, 1000);
+
+      loadArenaQuestion();
+    }
+
+    function stopArenaTimer() {
+      if (arena.timerId) { clearInterval(arena.timerId); arena.timerId = null; }
+    }
+
+    function loadArenaQuestion() {
+      if (arena.qIdx >= arena.queue.length) {
+        finishArenaRound();
+        return;
+      }
+      const f = arena.queue[arena.qIdx];
+      arena.stateKey = 'start';
+      arena.swapped = false;
+      arena.solved = false;
+      arena.hadMistake = false;
+      arena.log = [{ html: renderFormulaPairHTML(f, 'start', false), op: '' }];
+
+      document.getElementById('arena-feedback').innerHTML = '';
+      document.getElementById('arena-proef').classList.add('hidden');
+      document.getElementById('btn-arena-next').classList.add('hidden');
+      renderArena();
+    }
+
+    function renderArena(animType = '', opLabel = '') {
+      const f = arena.queue[arena.qIdx];
+      if (!f) return;
+
+      document.getElementById('hud-progress').textContent = `Opgave ${arena.qIdx + 1} / ${arena.queue.length}`;
+      document.getElementById('hud-score').textContent = `Score: ${arena.score} · 🔥 ${arena.streak}`;
+      const acc = arena.answeredCount === 0 ? 100 : Math.round((arena.perfectCount / arena.answeredCount) * 100);
+      document.getElementById('hud-acc').textContent = `🎯 ${acc}%`;
+      document.getElementById('arena-progress-fill').style.width = `${Math.round((arena.qIdx / arena.queue.length) * 100)}%`;
+
+      document.getElementById('arena-task-banner').innerHTML = `
+        <span class="context-badge">${f.domain} · ${f.context}</span>
+        <span class="level-badge">${LEVEL_NAMES[f.level]}</span>
+        <span>Vorm om naar ${V(f.target, f.target)}</span>
+      `;
+      renderMiniBalanceSVG('arena-svg-wrap', animType, opLabel);
+      const box = document.getElementById('arena-formula-box');
+      box.innerHTML = renderFormulaPairHTML(f, arena.stateKey, arena.swapped);
+      box.classList.remove('pulse-ok', 'pulse-err');
+      if (animType === 'ok') box.classList.add('pulse-ok');
+      if (animType === 'err') box.classList.add('pulse-err');
+
+      renderStepsLogHTML('arena-steps-log', arena.log);
+      renderActionButtons('arena-controls-mount', 'arenaClickOption', 'arenaSwapSides', f, arena.stateKey);
+    }
+
+    function arenaSwapSides() {
+      if (arena.solved) return;
+      const f = arena.queue[arena.qIdx];
+      arena.swapped = !arena.swapped;
+      arena.log[arena.log.length - 1].op = '↔ wissel';
+      arena.log.push({ html: renderFormulaPairHTML(f, arena.stateKey, arena.swapped), op: '' });
+      renderArena('ok', '↔');
+    }
+
+    function arenaClickOption(optIdx) {
+      if (arena.solved) return;
+      const f = arena.queue[arena.qIdx];
+      const opt = f.states[arena.stateKey].options[optIdx];
+
+      if (!opt.ok) {
+        arena.hadMistake = true;
+        renderArena('err');
+        document.getElementById('arena-feedback').innerHTML = `<div class="feedback-box err"><span>⚠️</span><div>${opt.errMsg}</div></div>`;
+        return;
+      }
+
+      arena.stateKey = opt.next;
+      arena.log[arena.log.length - 1].op = opt.opLabel;
+      arena.log.push({ html: renderFormulaPairHTML(f, arena.stateKey, arena.swapped), op: '' });
+
+      if (f.states[arena.stateKey].isSolved) {
+        arena.solved = true;
+        arena.answeredCount++;
+        if (!arena.hadMistake) {
+          arena.perfectCount++;
+          arena.streak++;
+          arena.bestStreak = Math.max(arena.bestStreak, arena.streak);
+          arena.score += 100;
+        } else {
+          arena.streak = 0;
+          arena.score += 50;
+          if (!arena.mistakes.some(m => m.id === f.id)) arena.mistakes.push(f);
+        }
+
+        document.getElementById('arena-feedback').innerHTML = `<div class="feedback-box ok"><span>🎉</span><div>Super! Je hebt <strong>${f.target}</strong> helemaal geïsoleerd.</div></div>`;
+        const proef = document.getElementById('arena-proef');
+        proef.innerHTML = `<strong>✓ Automatische getallenproef:</strong> ${f.proof}`;
+        proef.classList.remove('hidden');
+        document.getElementById('btn-arena-next').classList.remove('hidden');
+        renderArena('ok', opt.opLabel);
+      } else {
+        document.getElementById('arena-feedback').innerHTML = `<div class="feedback-box ok"><span>✓</span><div>Bewerking <strong>${opt.opLabel}</strong> toegepast in beide leden!</div></div>`;
+        renderArena('ok', opt.opLabel);
+      }
+    }
+
+    function showArenaHint() {
+      if (arena.solved) return;
+      arena.hadMistake = true;
+      const f = arena.queue[arena.qIdx];
+      const hint = f.states[arena.stateKey].hint || `Isoleer ${f.target} stap voor stap.`;
+      document.getElementById('arena-feedback').innerHTML = `<div class="feedback-box hint"><span>💡</span><div>${hint}</div></div>`;
+    }
+
+    function skipArenaQuestion() {
+      const f = arena.queue[arena.qIdx];
+      arena.answeredCount++;
+      arena.streak = 0;
+      if (!arena.mistakes.some(m => m.id === f.id)) arena.mistakes.push(f);
+      arena.qIdx++;
+      loadArenaQuestion();
+    }
+
+    function nextArenaQuestion() {
+      arena.qIdx++;
+      loadArenaQuestion();
+    }
+
+    function finishArenaRound() {
+      stopArenaTimer();
+      document.getElementById('arena-progress-fill').style.width = '100%';
+      const acc = arena.answeredCount === 0 ? 100 : Math.round((arena.perfectCount / arena.answeredCount) * 100);
+      const m = String(Math.floor(arena.timerSec / 60)).padStart(2, '0');
+      const s = String(arena.timerSec % 60).padStart(2, '0');
+
+      document.getElementById('sum-score').textContent = arena.score;
+      document.getElementById('sum-acc').textContent = `${acc}%`;
+      document.getElementById('sum-time').textContent = `${m}:${s}`;
+      document.getElementById('sum-streak').textContent = `🔥 ${arena.bestStreak}`;
+
+      const wrap = document.getElementById('sum-mistakes-wrap');
+      const list = document.getElementById('sum-mistakes-list');
+      const retryBtn = document.getElementById('btn-retry-mistakes');
+      if (arena.mistakes.length > 0) {
+        wrap.classList.remove('hidden');
+        retryBtn.classList.remove('hidden');
+        list.innerHTML = arena.mistakes.map(f => `<li>${f.label} (${f.context})</li>`).join('');
+      } else {
+        wrap.classList.add('hidden');
+        retryBtn.classList.add('hidden');
+      }
+      document.getElementById('summary-modal').classList.add('open');
+    }
+
+    function closeSummaryModal() { document.getElementById('summary-modal').classList.remove('open'); }
+
+    function retryArenaMistakes() {
+      const toRetry = [...arena.mistakes];
+      closeSummaryModal();
+      startArenaRound(toRetry);
+    }
+
+    // =========================================================================
+    // 7. MODUS 3: FORMULE-LAB (16 FORMULES, WAARONDER 6 MET HAAKJES)
+    // =========================================================================
+    const LAB_FORMULA_IDS = [
+      'f25', 'f27', 'f29', 'f30', 'f35', 'f31', // 6 met haakjes
+      'f5', 'f11', 'f7', 'f16', 'f17', 'f18', 'f20', 'f40', 'f41', 'f42' // 10 klassiekers
+    ];
+
+    let lab = {
+      formulaId: 'f25',
+      history: [{ stateKey: 'start', swapped: false }],
+      log: []
+    };
+
+    function initLabSelect() {
+      const sel = document.getElementById('lab-formula-select');
+      sel.innerHTML = LAB_FORMULA_IDS.map(id => {
+        const f = FORMULA_BY_ID[id];
+        const tag = f.hasBrackets ? '() ' : '';
+        return `<option value="${id}">${tag}${f.label} — ${f.context}</option>`;
+      }).join('');
+      sel.value = lab.formulaId;
+      labReset();
+    }
+
+    function selectLabFormula() {
+      lab.formulaId = document.getElementById('lab-formula-select').value;
+      labReset();
+    }
+
+    function labReset() {
+      const f = FORMULA_BY_ID[lab.formulaId];
+      lab.history = [{ stateKey: 'start', swapped: false }];
+      lab.log = [{ html: renderFormulaPairHTML(f, 'start', false), op: '' }];
+      document.getElementById('lab-feedback').innerHTML = '';
+      renderLab();
+    }
+
+    function labUndo() {
+      if (lab.history.length <= 1) return;
+      lab.history.pop();
+      lab.log.pop();
+      lab.log[lab.log.length - 1].op = '';
+      document.getElementById('lab-feedback').innerHTML = '';
+      renderLab();
+    }
+
+    function renderLab(animType = '', opLabel = '') {
+      const f = FORMULA_BY_ID[lab.formulaId];
+      const cur = lab.history[lab.history.length - 1];
+      document.getElementById('btn-lab-undo').disabled = lab.history.length <= 1;
+
+      document.getElementById('lab-task-banner').innerHTML = `
+        <span class="context-badge">${f.domain} · ${f.context}</span>
+        <span class="level-badge">${LEVEL_NAMES[f.level]}</span>
+        <span>Doelletter: ${V(f.target, f.target)}</span>
+      `;
+      renderMiniBalanceSVG('lab-svg-wrap', animType, opLabel);
+      const box = document.getElementById('lab-formula-box');
+      box.innerHTML = renderFormulaPairHTML(f, cur.stateKey, cur.swapped);
+      box.classList.remove('pulse-ok', 'pulse-err');
+      if (animType === 'ok') box.classList.add('pulse-ok');
+      if (animType === 'err') box.classList.add('pulse-err');
+
+      renderStepsLogHTML('lab-steps-log', lab.log);
+      renderActionButtons('lab-controls-mount', 'labClickOption', 'labSwapSides', f, cur.stateKey);
+
+      document.getElementById('lab-live-check').innerHTML = `<strong>✓ Live getallenproef:</strong> ${f.proof}`;
+    }
+
+    function labSwapSides() {
+      const f = FORMULA_BY_ID[lab.formulaId];
+      const cur = lab.history[lab.history.length - 1];
+      const nextSwapped = !cur.swapped;
+      lab.history.push({ stateKey: cur.stateKey, swapped: nextSwapped });
+      lab.log[lab.log.length - 1].op = '↔ wissel';
+      lab.log.push({ html: renderFormulaPairHTML(f, cur.stateKey, nextSwapped), op: '' });
+      renderLab('ok', '↔');
+    }
+
+    function labClickOption(optIdx) {
+      const f = FORMULA_BY_ID[lab.formulaId];
+      const cur = lab.history[lab.history.length - 1];
+      const opt = f.states[cur.stateKey].options[optIdx];
+
+      if (!opt.ok) {
+        renderLab('err');
+        document.getElementById('lab-feedback').innerHTML = `<div class="feedback-box err"><span>⚠️</span><div>${opt.errMsg}</div></div>`;
+        return;
+      }
+
+      lab.history.push({ stateKey: opt.next, swapped: cur.swapped });
+      lab.log[lab.log.length - 1].op = opt.opLabel;
+      lab.log.push({ html: renderFormulaPairHTML(f, opt.next, cur.swapped), op: '' });
+
+      if (f.states[opt.next].isSolved) {
+        document.getElementById('lab-feedback').innerHTML = `<div class="feedback-box ok"><span>🎉</span><div>Formule volledig omgevormd naar <strong>${f.target}</strong>!</div></div>`;
+      } else {
+        document.getElementById('lab-feedback').innerHTML = `<div class="feedback-box ok"><span>✓</span><div>Bewerking <strong>${opt.opLabel}</strong> toegepast in beide leden.</div></div>`;
+      }
+      renderLab('ok', opt.opLabel);
+    }
+
+    // =========================================================================
+    // 8. INITIALISATIE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initLabSelect();
+      renderCheatTable();
+      updateFilterCounter();
+      renderLesson();
+    });
+  </script>
+</body>
+</html>
